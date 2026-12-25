@@ -50,7 +50,7 @@ function stuur(pad){
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
-  for(const i of items.filter(i=>!weg.has(i.id))){
+  for(const i of items.filter(i=>i.klaar!==false&&!weg.has(i.id))){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
     d.className='beeld'+(i.id===aan?' aan':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' op het scherm zetten');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n,w);d.append(k,o);
