@@ -58,7 +58,7 @@
  {
   "id": "led-duim-voorkant",
   "naam": "Duim Thanks",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/duim-voorkant.webp?v=199c6b9b",
   "film": "v/duim-voorkant.mp4?v=5d86231f"
  }
