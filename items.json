@@ -54,5 +54,12 @@
   "klaar": true,
   "beeld": "p/familiefoto.webp?v=d8b001c1",
   "film": "v/familiefoto.mp4?v=9c2751b9"
+ },
+ {
+  "id": "led-duim-voorkant",
+  "naam": "Duim van voren",
+  "klaar": false,
+  "beeld": "p/duim-voorkant.webp?v=9d153f6c",
+  "film": "v/duim-voorkant.mp4?v=b6d4cc7d"
  }
 ]
