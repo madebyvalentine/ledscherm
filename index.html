@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ledscherm</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ledscherm"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icoon.png"><link rel="icon" href="icoon.png">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#0b0b0d;color:#f3f1ec;font:600 17px/1.3 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+#status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 14px;min-height:36px}
+#lijst{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+a{display:block;color:inherit;text-decoration:none;border-radius:16px;overflow:hidden;background:#17171a;border:3px solid #17171a;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+a:active{transform:scale(.98)}
+a.aan{border-color:#ffb020}
+img{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#000}
+span{display:block;padding:12px 14px 13px}
+a.aan span{color:#ffb020}
+</style></head><body>
+<p id="status" role="status">Laden</p><main id="lijst"></main>
+<script>
+const BOX='http://192.168.43.1:18080/program/play?', lijst=document.getElementById('lijst'), status=document.getElementById('status');
+const lees=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, schrijf=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function toon(items){
+  const aan=lees('aan'); lijst.textContent='';
+  for(const i of items){
+    const a=document.createElement('a'), im=document.createElement('img'), s=document.createElement('span');
+    a.href=BOX+'id='+encodeURIComponent(i.id)+'&name='+encodeURIComponent(i.naam); a.target='_blank'; a.rel='noopener';
+    im.src=i.beeld; im.alt=''; s.textContent=i.naam; a.append(im,s); if(i.id===aan)a.className='aan';
+    a.addEventListener('click',()=>{schrijf('aan',i.id);for(const x of lijst.children)x.className='';a.className='aan'});
+    lijst.append(a);
+  }
+}
+async function start(){
+  if(!('caches' in window)){toon(await (await fetch('items.json')).json());status.textContent='Tik op een beeld';return}
+  try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const c=await caches.open('beelden'), oud=await c.match('items.json'); let items=oud?await oud.json():null;
+  if(items){toon(items);status.textContent='Tik op een beeld'}
+  try{
+    const ac=new AbortController(), t=setTimeout(()=>ac.abort(),6000);
+    const r=await fetch('items.json?net='+Date.now(),{cache:'no-store',signal:ac.signal}); clearTimeout(t);
+    if(!r.ok)throw 0; const tekst=await r.text(), nieuw=JSON.parse(tekst);
+    let n=0; for(const i of nieuw){status.textContent='Laden '+(++n)+' van '+nieuw.length; if(!await c.match(i.beeld)){const b=await fetch(i.beeld); if(!b.ok)throw 0; await c.put(i.beeld,b)}}
+    await c.put('items.json',new Response(tekst,{headers:{'Content-Type':'application/json'}}));
+    const houd=new Set(nieuw.map(i=>new URL(i.beeld,location).href)); houd.add(new URL('items.json',location).href);
+    for(const k of await c.keys())if(!houd.has(k.url))await c.delete(k);
+    if(JSON.stringify(items)!==JSON.stringify(nieuw))toon(nieuw);
+    status.textContent='Alles is geladen. Tik op een beeld';
+  }catch(e){ if(!items)status.textContent='Open de app eerst een keer met internet'; else status.textContent='Tik op een beeld' }
+}
+start();
+</script></body></html>
