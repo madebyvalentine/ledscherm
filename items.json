@@ -21,16 +21,9 @@
   "film": "v/vriendelijke-ogen-thanks-3.mp4?v=15b9d9a0"
  },
  {
-  "id": "led-lachende-mond-6",
-  "naam": "Lachende mond",
-  "klaar": true,
-  "beeld": "p/lachende-mond-6.webp?v=1bbbb19c",
-  "film": "v/lachende-mond-6.mp4?v=12e3aa8a"
- },
- {
   "id": "led-lachende-mond-7",
   "naam": "Lachende mond",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/lachende-mond-7.webp?v=8ac6b818",
   "film": "v/lachende-mond-7.mp4?v=8308ad03"
  },
