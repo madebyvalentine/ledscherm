@@ -28,6 +28,13 @@
   "film": "v/vriendelijke-ogen-lachende-mond.mp4?v=cb9772de"
  },
  {
+  "id": "led-lachende-mond-2",
+  "naam": "Lachende mond",
+  "klaar": false,
+  "beeld": "p/lachende-mond-2.webp?v=09e53336",
+  "film": "v/lachende-mond-2.mp4?v=c1151974"
+ },
+ {
   "id": "led-ogen-eenvoudig",
   "naam": "Ogen",
   "klaar": true,
