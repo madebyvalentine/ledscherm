@@ -1,5 +1,5 @@
 // Zet de items in window.LED_NIEUW (lijst met ids) op het ledscherm en controleert ze.
-// Draait in een tab op http://192.168.43.1:18080. Wist nooit iets.
+// Draait in een tab op http://192.168.43.1:18080. Staat een id al op het kastje, dan wordt dat item vervangen.
 (async()=>{
 const md5=u=>{const n=u.length,N=((n+8)>>6)+1,w=new Int32Array(N*16);for(let i=0;i<n;i++)w[i>>2]|=u[i]<<(i%4*8);w[n>>2]|=128<<(n%4*8);w[N*16-2]=n*8;const K=[...Array(64)].map((_,i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32)|0),S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];let h=[1732584193,-271733879,-1732584194,271733878];for(let o=0;o<w.length;o+=16){let[a,b,c,d]=h;for(let i=0;i<64;i++){const r=i>>4;let f,g;if(r==0){f=b&c|~b&d;g=i}else if(r==1){f=d&b|~d&c;g=(5*i+1)%16}else if(r==2){f=b^c^d;g=(3*i+5)%16}else{f=c^(b|~d);g=7*i%16}const t=a+f+K[i]+w[o+g]|0,s=S[r*4+i%4];a=d;d=c;c=b;b=b+(t<<s|t>>>32-s)|0}h=[h[0]+a|0,h[1]+b|0,h[2]+c|0,h[3]+d|0]}return h.map(x=>[0,8,16,24].map(s=>(x>>>s&255).toString(16).padStart(2,'0')).join('')).join('')};
 const base='http://192.168.43.1:18080',src='https://madebyvalentine.github.io/ledscherm/',wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -9,7 +9,7 @@ const items=await (await fetch(src+'items.json?net='+Date.now(),{cache:'no-store
 const al=new Set((await lijst()).map(p=>p.id)); let k=0; const uid=()=>'c-'+Date.now()+'-'+(k++);
 document.body.innerHTML='';document.body.style.cssText='background:#444;margin:8px;display:flex;flex-wrap:wrap;gap:8px';
 const nieuw=new Set(window.LED_NIEUW||[]);
-for(const it of items.filter(i=>nieuw.has(i.id)&&!al.has(i.id))){try{
+for(const it of items.filter(i=>nieuw.has(i.id))){try{
  const u=new Uint8Array(await (await fetch(src+it.film)).arrayBuffer()),file=it.id+'.mp4',m=md5(u.slice(0,1048576)),key=m+'-'+u.length;
  const dur=await new Promise((ok,nee)=>{const v=document.createElement('video');v.onloadedmetadata=()=>ok(Math.round(v.duration*1000));v.onerror=()=>nee('film onleesbaar');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))});
  const fd=new FormData();fd.append('file',new Blob([u],{type:'video/mp4'}),file);
