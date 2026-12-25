@@ -2,7 +2,7 @@
  {
   "id": "led-scherm-uit",
   "naam": "Scherm uit",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/scherm-uit.webp?v=8ed727cb",
   "film": "v/scherm-uit.mp4?v=577e954b"
  },
