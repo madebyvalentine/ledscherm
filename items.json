@@ -40,5 +40,11 @@
   "naam": "Echte hand",
   "beeld": "p/echte-hand-duim.webp?v=ef7c36aa",
   "film": "v/echte-hand-duim.mp4?v=eb125a9e"
+ },
+ {
+  "id": "led-familiefoto",
+  "naam": "Familiefoto",
+  "beeld": "p/familiefoto.webp?v=d8b001c1",
+  "film": "v/familiefoto.mp4?v=9c2751b9"
  }
 ]
