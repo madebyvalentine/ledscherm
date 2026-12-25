@@ -16,7 +16,7 @@
  {
   "id": "led-boze-ogen-angry",
   "naam": "Boze ogen Angry",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/boze-ogen-angry.webp?v=efd72a04",
   "film": "v/boze-ogen-angry.mp4?v=779ed6d9"
  },
