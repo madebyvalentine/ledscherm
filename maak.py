@@ -1,5 +1,5 @@
 import json,os,hashlib
-N={"boze-ogen-opletten":"Boze ogen Opletten","boze-ogen":"Boze ogen","vriendelijke-ogen-thanks":"Vriendelijke ogen Thanks","vriendelijke-ogen-lachende-mond":"Lachende mond","ogen-eenvoudig":"Ogen","duim-omhoog":"Duim omhoog","echte-hand-duim":"Echte hand","familiefoto":"Familiefoto","duim-voorkant":"Duim van voren"}
+N={"boze-ogen-opletten":"Boze ogen Opletten","boze-ogen":"Boze ogen","vriendelijke-ogen-thanks":"Vriendelijke ogen Thanks","vriendelijke-ogen-lachende-mond":"Lachende mond","ogen-eenvoudig":"Ogen","duim-omhoog":"Duim omhoog","echte-hand-duim":"Echte hand","familiefoto":"Familiefoto","duim-voorkant":"Duim Thanks"}
 # Beelden die nog niet op het kastje staan. De app verbergt ze tot ze hier weg zijn.
 NOG_NIET={"duim-voorkant"}
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
