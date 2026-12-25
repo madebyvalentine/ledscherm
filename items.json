@@ -21,16 +21,9 @@
   "film": "v/vriendelijke-ogen-thanks.mp4?v=c24a0462"
  },
  {
-  "id": "led-vriendelijke-ogen-lachende-mond",
-  "naam": "Lachende mond",
-  "klaar": true,
-  "beeld": "p/vriendelijke-ogen-lachende-mond.webp?v=e978bb20",
-  "film": "v/vriendelijke-ogen-lachende-mond.mp4?v=cb9772de"
- },
- {
   "id": "led-lachende-mond-2",
   "naam": "Lachende mond",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/lachende-mond-2.webp?v=09e53336",
   "film": "v/lachende-mond-2.mp4?v=c1151974"
  },
@@ -47,13 +40,6 @@
   "klaar": true,
   "beeld": "p/duim-omhoog.webp?v=170e5b7b",
   "film": "v/duim-omhoog.mp4?v=520977c6"
- },
- {
-  "id": "led-echte-hand-duim",
-  "naam": "Echte hand",
-  "klaar": true,
-  "beeld": "p/echte-hand-duim.webp?v=ef7c36aa",
-  "film": "v/echte-hand-duim.mp4?v=eb125a9e"
  },
  {
   "id": "led-familiefoto",
