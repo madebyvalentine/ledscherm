@@ -14,6 +14,13 @@
   "film": "v/boze-ogen-4.mp4?v=f8433b5a"
  },
  {
+  "id": "led-boze-ogen-angry",
+  "naam": "Boze ogen Angry",
+  "klaar": false,
+  "beeld": "p/boze-ogen-angry.webp?v=efd72a04",
+  "film": "v/boze-ogen-angry.mp4?v=779ed6d9"
+ },
+ {
   "id": "led-vriendelijke-ogen-thanks-3",
   "naam": "Vriendelijke ogen Thanks",
   "klaar": true,
