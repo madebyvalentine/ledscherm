@@ -7,11 +7,25 @@
   "film": "v/boze-ogen-opletten.mp4?v=0da527a9"
  },
  {
+  "id": "led-boze-ogen-opletten-2",
+  "naam": "Boze ogen Opletten",
+  "klaar": false,
+  "beeld": "p/boze-ogen-opletten-2.webp?v=fce399bb",
+  "film": "v/boze-ogen-opletten-2.mp4?v=f49b9223"
+ },
+ {
   "id": "led-boze-ogen",
   "naam": "Boze ogen",
   "klaar": true,
   "beeld": "p/boze-ogen.webp?v=26f3e804",
   "film": "v/boze-ogen.mp4?v=227bd911"
+ },
+ {
+  "id": "led-boze-ogen-2",
+  "naam": "Boze ogen",
+  "klaar": false,
+  "beeld": "p/boze-ogen-2.webp?v=10a4d065",
+  "film": "v/boze-ogen-2.mp4?v=43a3b5e6"
  },
  {
   "id": "led-vriendelijke-ogen-thanks",
@@ -21,6 +35,13 @@
   "film": "v/vriendelijke-ogen-thanks.mp4?v=c24a0462"
  },
  {
+  "id": "led-vriendelijke-ogen-thanks-2",
+  "naam": "Vriendelijke ogen Thanks",
+  "klaar": false,
+  "beeld": "p/vriendelijke-ogen-thanks-2.webp?v=a52b0026",
+  "film": "v/vriendelijke-ogen-thanks-2.mp4?v=dd3eafd6"
+ },
+ {
   "id": "led-lachende-mond-3",
   "naam": "Lachende mond",
   "klaar": true,
@@ -28,11 +49,25 @@
   "film": "v/lachende-mond-3.mp4?v=dafada77"
  },
  {
+  "id": "led-lachende-mond-4",
+  "naam": "Lachende mond",
+  "klaar": false,
+  "beeld": "p/lachende-mond-4.webp?v=77993d1b",
+  "film": "v/lachende-mond-4.mp4?v=1a136269"
+ },
+ {
   "id": "led-ogen-eenvoudig",
   "naam": "Ogen",
   "klaar": true,
   "beeld": "p/ogen-eenvoudig.webp?v=2602e173",
   "film": "v/ogen-eenvoudig.mp4?v=023bc821"
+ },
+ {
+  "id": "led-ogen-2",
+  "naam": "Ogen",
+  "klaar": false,
+  "beeld": "p/ogen-2.webp?v=d6dc678f",
+  "film": "v/ogen-2.mp4?v=3b6f8d04"
  },
  {
   "id": "led-duim-omhoog",
