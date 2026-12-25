@@ -1,5 +1,5 @@
-const S='app-1', F=['./','index.html','manifest.json','icoon.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(S).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+const S='app-2', F=['./','index.html','manifest.json','icoon.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(S).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==S&&x!=='beelden').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin||u.searchParams.has('net'))return;
