@@ -28,6 +28,13 @@
   "film": "v/lachende-mond-6.mp4?v=12e3aa8a"
  },
  {
+  "id": "led-lachende-mond-7",
+  "naam": "Lachende mond",
+  "klaar": false,
+  "beeld": "p/lachende-mond-7.webp?v=8ac6b818",
+  "film": "v/lachende-mond-7.mp4?v=8308ad03"
+ },
+ {
   "id": "led-ogen-3",
   "naam": "Ogen",
   "klaar": true,
