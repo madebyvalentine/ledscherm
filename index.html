@@ -30,6 +30,8 @@ dialog button{min-height:50px;border-radius:12px;background:#38383f}
 #waar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:#212126}
 #waar button{min-height:46px;border-radius:11px;color:#c4c1b8}
 #waar button[aria-pressed=true]{background:#ffb020;color:#17130a}
+body:not(.tel) #waar,.tel #naartel{display:none}
+#naartel{display:block;width:100%;min-height:50px;margin-top:18px;font-weight:500;font-size:15px;color:#a9a69d}
 .tel .wis{display:none}.tel .onder{min-height:48px}
 .tel .beeld.aan{border-color:#17171a}.tel .aan .naam{color:inherit}
 body.vol{overflow:hidden}
@@ -44,7 +46,7 @@ body.vol{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#terug{transition:none}}
 </style></head><body>
 <div id="waar" role="group" aria-label="Waar wil je het beeld zien?"><button id="opled">Ledscherm</button><button id="optel">Alleen telefoon</button></div>
-<p id="status" role="status">Laden</p><main id="lijst"></main>
+<p id="status" role="status">Laden</p><main id="lijst"></main><button id="naartel">Alleen telefoon gebruiken</button>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><button id="terug">Terug</button></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
@@ -68,7 +70,7 @@ const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
 let tel=lees('tel',false), klok=0, wakker=null; const films={};
 function waar(t){tel=t;schrijf('tel',t);document.body.classList.toggle('tel',t);$('optel').setAttribute('aria-pressed',t);$('opled').setAttribute('aria-pressed',!t)}
-$('optel').onclick=()=>waar(true);$('opled').onclick=()=>waar(false);
+$('optel').onclick=()=>waar(true);$('opled').onclick=()=>waar(false);$('naartel').onclick=()=>{waar(true);scrollTo(0,0)};
 function knop(){clearTimeout(klok);$('terug').classList.remove('weg');klok=setTimeout(()=>$('terug').classList.add('weg'),3000)}
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
