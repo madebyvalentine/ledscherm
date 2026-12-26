@@ -27,8 +27,25 @@ dialog p{font-weight:400;color:#c4c1b8;margin-bottom:20px}
 dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog button{min-height:50px;border-radius:12px;background:#38383f}
 #ja{background:#c9302a;color:#fff}
+#waar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:#212126}
+#waar button{min-height:46px;border-radius:11px;color:#c4c1b8}
+#waar button[aria-pressed=true]{background:#ffb020;color:#17130a}
+.tel .wis{display:none}.tel .onder{min-height:48px}
+.tel .beeld.aan{border-color:#17171a}.tel .aan .naam{color:inherit}
+body.vol{overflow:hidden}
+#groot{position:fixed;inset:0;z-index:9;background:#000;overflow:hidden;touch-action:none}
+#groot[hidden]{display:none}
+#vlak{position:absolute;top:50%;left:50%;width:100vw;height:100vh;width:100dvw;height:100dvh;transform:translate(-50%,-50%)}
+#vlak img,#vlak video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#000;pointer-events:none}
+#vlak video{opacity:0}#vlak video.loopt{opacity:1}
+#terug{position:absolute;left:calc(max(env(safe-area-inset-left),env(safe-area-inset-top)) + 14px);top:14px;min-height:50px;padding:0 20px;border-radius:25px;background:rgba(33,33,38,.88);color:#fff;transition:opacity .3s}
+#terug.weg{opacity:0;pointer-events:none}
+@media (orientation:portrait){#vlak{width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){#terug{transition:none}}
 </style></head><body>
+<div id="waar" role="group" aria-label="Waar wil je het beeld zien?"><button id="opled">Ledscherm</button><button id="optel">Alleen telefoon</button></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
+<div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><button id="terug">Terug</button></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -48,13 +65,33 @@ function stuur(pad){
   if(w)for(const ms of [900,1600,2600])setTimeout(()=>{try{w.close()}catch(e){}},ms);
 }
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
+// Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
+let tel=lees('tel',false), klok=0, wakker=null; const films={};
+function waar(t){tel=t;schrijf('tel',t);document.body.classList.toggle('tel',t);$('optel').setAttribute('aria-pressed',t);$('opled').setAttribute('aria-pressed',!t)}
+$('optel').onclick=()=>waar(true);$('opled').onclick=()=>waar(false);
+function knop(){clearTimeout(klok);$('terug').classList.remove('weg');klok=setTimeout(()=>$('terug').classList.add('weg'),3000)}
+async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
+function groot(i){
+  const v=$('gv');$('gi').src=i.beeld;v.classList.remove('loopt');v.src=films[i.tel]||i.tel;v.muted=true;
+  $('groot').hidden=false;document.body.classList.add('vol');knop();v.play().catch(()=>{});wakkerHouden();
+}
+function klein(){const v=$('gv');$('groot').hidden=true;document.body.classList.remove('vol');clearTimeout(klok);v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
+  if(wakker){wakker.release().catch(()=>{});wakker=null}}
+$('gv').onplaying=()=>$('gv').classList.add('loopt');
+$('groot').onclick=knop;$('terug').onclick=e=>{if($('terug').classList.contains('weg'))return;e.stopPropagation();klein()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('groot').hidden)klein()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('groot').hidden){$('gv').play().catch(()=>{});wakkerHouden()}});
+// De filmpjes voor de telefoon klaarzetten, zodat ze ook zonder internet werken.
+async function haalFilms(c){for(const i of items){if(!i.tel||films[i.tel])continue;try{let r=await c.match(i.tel);
+  if(!r){r=await fetch(i.tel);if(!r.ok)continue;await c.put(i.tel,r.clone())}
+  films[i.tel]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){}}}
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
   for(const i of items.filter(i=>i.klaar!==false&&!weg.has(i.id))){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
-    d.className='beeld'+(i.id===aan?' aan':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' op het scherm zetten');im.src=i.beeld;im.alt='';k.append(im);
+    d.className='beeld'+(i.id===aan?' aan':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n,w);d.append(k,o);
-    k.onclick=()=>{stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
+    k.onclick=()=>{if(tel)return groot(i);stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
   }
@@ -64,6 +101,7 @@ $('nee').onclick=()=>$('vraag').close();
 $('ja').onclick=()=>{const i=teWissen;$('vraag').close();if(!i)return;teWissen=null;stuur('program/delete?'+q({id:i.id}));
   schrijf('weg',[...new Set([...lees('weg',[]),i.id])]);zeg(i.naam+' is verwijderd');toon()};
 async function start(){
+  waar(tel);
   kijk();document.addEventListener('visibilitychange',kijk);setInterval(()=>{if(!stil)kijk()},5000);
   if(!('caches' in window)){items=await (await fetch('items.json')).json();toon();zeg('Tik op een beeld');return}
   const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -77,10 +115,11 @@ async function start(){
     if(!r.ok)throw 0; const tekst=await r.text(), nieuw=JSON.parse(tekst);
     let n=0; for(const i of nieuw){n++; if(!await c.match(i.beeld)){zeg('Laden '+n+' van '+nieuw.length);const b=await fetch(i.beeld); if(!b.ok)throw 0; await c.put(i.beeld,b)}}
     await c.put('items.json',new Response(tekst,{headers:{'Content-Type':'application/json'}}));
-    const houd=new Set(nieuw.map(i=>new URL(i.beeld,location).href)); houd.add(new URL('items.json',location).href);
+    const houd=new Set(nieuw.flatMap(i=>[i.beeld,i.tel].filter(Boolean)).map(u=>new URL(u,location).href)); houd.add(new URL('items.json',location).href);
     for(const k of await c.keys())if(!houd.has(k.url))await c.delete(k);
     const anders=JSON.stringify(items)!==JSON.stringify(nieuw); items=nieuw; zeg('Alles is geladen. Tik op een beeld'); if(anders)toon();
   }catch(e){ zeg(items?'Tik op een beeld':'Open de app eerst een keer met internet') }
+  if(items)haalFilms(c);
 }
 start();
 </script></body></html>
