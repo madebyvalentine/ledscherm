@@ -14,6 +14,13 @@
   "film": "v/reclamebord.mp4?v=51910236"
  },
  {
+  "id": "led-reclamebord-werk",
+  "naam": "Aan het werk TBB",
+  "klaar": false,
+  "beeld": "p/reclamebord-werk.webp?v=2b33c09e",
+  "film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/f6882d7f-c1ce-4649-951e-daac993fa8de.mp4"
+ },
+ {
   "id": "led-boze-ogen-opletten-3",
   "naam": "Boze ogen Opletten",
   "klaar": true,

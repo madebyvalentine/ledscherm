@@ -10,7 +10,7 @@ const al=new Set((await lijst()).map(p=>p.id)); let k=0; const uid=()=>'c-'+Date
 document.body.innerHTML='';document.body.style.cssText='background:#444;margin:8px;display:flex;flex-wrap:wrap;gap:8px';
 const nieuw=new Set(window.LED_NIEUW||[]);
 for(const it of items.filter(i=>nieuw.has(i.id))){try{
- const u=new Uint8Array(await (await fetch(src+it.film)).arrayBuffer()),file=it.id+'.mp4',m=md5(u.slice(0,1048576)),key=m+'-'+u.length;
+ const u=new Uint8Array(await (await fetch(new URL(it.film,src))).arrayBuffer()),file=it.id+'.mp4',m=md5(u.slice(0,1048576)),key=m+'-'+u.length;
  const dur=await new Promise((ok,nee)=>{const v=document.createElement('video');v.onloadedmetadata=()=>ok(Math.round(v.duration*1000));v.onerror=()=>nee('film onleesbaar');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))});
  const fd=new FormData();fd.append('file',new Blob([u],{type:'video/mp4'}),file);
  const up=await (await fetch(base+'/uploadMedia/1/'+key,{method:'POST',body:fd})).json();if(up.code!==200)throw 'upload '+up.code;
