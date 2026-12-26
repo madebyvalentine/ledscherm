@@ -9,7 +9,7 @@
  {
   "id": "led-reclamebord",
   "naam": "Reclamebord TBB",
-  "klaar": false,
+  "klaar": true,
   "beeld": "p/reclamebord.webp?v=d18e251b",
   "film": "v/reclamebord.mp4?v=51910236"
  },
