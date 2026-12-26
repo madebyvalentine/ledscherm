@@ -6,8 +6,8 @@ NOG_NIET=set()
 # van het oude. Dan blijft een telefoon met een oude lijst werken en geeft hij geen code 406.
 VAST={"boze-ogen-angry-2":"led-boze-ogen-angry","lachende-mond-9":"led-lachende-mond-6","boze-ogen-opletten-5":"led-boze-ogen-opletten-3","boze-ogen-4":"led-boze-ogen-3","vriendelijke-ogen-thanks-4":"led-vriendelijke-ogen-thanks-3","ogen-4":"led-ogen-3"}
 # Filmpjes die niet in v/ staan maar op een ander adres.
-ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/7ab83b37-562e-40e1-95a5-49d9cf206003.mp4"}
+ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/d8a49759-a22a-4911-94ce-bc4cd1ba0008.mp4"}
 # Scherpe versie voor 'Alleen telefoon' (1032x516). Staat in t/, of op een ander adres.
-TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/384575fe-4433-44e9-a8d8-dfdb41b7177e.mp4"}
+TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/7a176e25-a565-4ff8-9ef7-49c735b7cf30.mp4"}
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
