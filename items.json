@@ -7,6 +7,13 @@
   "film": "v/scherm-uit.mp4?v=577e954b"
  },
  {
+  "id": "led-reclamebord",
+  "naam": "Reclamebord TBB",
+  "klaar": false,
+  "beeld": "p/reclamebord.webp?v=d18e251b",
+  "film": "v/reclamebord.mp4?v=51910236"
+ },
+ {
   "id": "led-boze-ogen-opletten-3",
   "naam": "Boze ogen Opletten",
   "klaar": true,
