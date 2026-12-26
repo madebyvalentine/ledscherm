@@ -42,13 +42,12 @@ body.vol{overflow:hidden}
 #vlak video{opacity:0}#vlak video.loopt{opacity:1}
 #boven{transition:opacity .25s}#boven.weg{opacity:0}
 #boven .waar{position:absolute;top:12px;left:50%;width:330px;transform:translateX(-50%)}
-#terug{position:absolute;left:calc(max(env(safe-area-inset-left),env(safe-area-inset-top)) + 14px);top:14px;min-height:50px;padding:0 20px;border-radius:25px;background:rgba(33,33,38,.88);color:#fff}
 @media (orientation:portrait){#vlak{width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){#balk,#boven{transition:none}}
 </style></head><body>
 <div id="balk"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
-<div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="boven" class="weg"><button id="terug">Terug</button><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div></div></div></div>
+<div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="boven" class="weg"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div></div></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -74,7 +73,7 @@ function waar(t){tel=t;schrijf('tel',t);document.body.classList.toggle('tel',t);
 // De knoppen gaan weg na een tik op een beeld. De eerste aanraking haalt ze terug en kiest nog niets.
 let verborgen=false;
 document.addEventListener('pointerdown',()=>{const b=$('groot').hidden?$('balk'):$('boven');verborgen=b.classList.contains('weg');b.classList.remove('weg');if(!$('groot').hidden)knop()},true);
-for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();if(verborgen)return;waar(b.className==='optel');if(!tel&&!$('groot').hidden)klein()};
+for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();if(verborgen)return;waar(b.className==='optel');if(!$('groot').hidden)klein()};
 function knop(){clearTimeout(klok);$('boven').classList.remove('weg');klok=setTimeout(()=>$('boven').classList.add('weg'),5000)}
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
@@ -84,7 +83,7 @@ function groot(i){
 function klein(){const v=$('gv');$('groot').hidden=true;document.body.classList.remove('vol');$('balk').classList.remove('weg');clearTimeout(klok);v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
   if(wakker){wakker.release().catch(()=>{});wakker=null}}
 $('gv').onplaying=()=>$('gv').classList.add('loopt');
-$('terug').onclick=()=>{if(!verborgen)klein()};
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('groot').hidden)klein()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('groot').hidden){$('gv').play().catch(()=>{});wakkerHouden()}});
 // De filmpjes voor de telefoon klaarzetten, zodat ze ook zonder internet werken.
