@@ -6,7 +6,7 @@ NOG_NIET=set()
 # van het oude. Dan blijft een telefoon met een oude lijst werken en geeft hij geen code 406.
 VAST={"boze-ogen-angry-2":"led-boze-ogen-angry","lachende-mond-9":"led-lachende-mond-6","boze-ogen-opletten-5":"led-boze-ogen-opletten-3","boze-ogen-4":"led-boze-ogen-3","vriendelijke-ogen-thanks-4":"led-vriendelijke-ogen-thanks-3","ogen-4":"led-ogen-3"}
 # Filmpjes die niet in v/ staan maar op een ander adres.
-ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/d8a49759-a22a-4911-94ce-bc4cd1ba0008.mp4"}
+ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/aac135f4-73e5-47ba-b99a-ab2a98e86e3e.mp4"}
 # Scherpe versie voor 'Alleen telefoon' (1032x516). Staat in t/, of op een ander adres.
 TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/7a176e25-a565-4ff8-9ef7-49c735b7cf30.mp4"}
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
