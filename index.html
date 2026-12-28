@@ -53,7 +53,7 @@ const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let items=null, stil=false, teWissen=null, meld='';
 // bij: is het ledscherm gevonden? (null = nog niet gekeken) hand: heeft hij zelf op een knop gedrukt?
 let bij=null, mis=0, hand=false, wegSinds=0;
-const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden ('+code+')'].filter(Boolean).join('. ')};
+const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':(bij?'Ledscherm gevonden':'Geen ledscherm gevonden')+' ('+code+')'].filter(Boolean).join('. ')};
 // Kan de telefoon het kastje op de achtergrond bereiken? Een plaatje van het kastje laadt dan gewoon.
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
@@ -61,11 +61,12 @@ function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i
 // iPhone blokkeert dat plaatje. Dan: het kastje weigert een beveiligde verbinding meteen, een leeg adres
 // op hetzelfde netwerk antwoordt later of niet. Weigeren ze even snel, dan telt of er internet is: op de
 // wifi van het kastje is dat er niet. code = de gemeten tijden, om een fout op afstand te kunnen vinden.
-const KAST='192.168.43.1:18080', LEEG='192.168.43.77:18080', wacht=ms=>new Promise(k=>setTimeout(k,ms));
+const KAST='192.168.43.1:18080', wacht=ms=>new Promise(k=>setTimeout(k,ms));
 let code='';
 async function klop(){
   const ac=new AbortController(), t0=performance.now(), f=h=>fetch('https://'+h+'/?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>0,()=>0).then(()=>Math.round(performance.now()-t0));
-  let b=null; f(LEEG).then(v=>{b=v});
+  // Elke keer twee andere lege adressen: een telefoon onthoudt even dat een adres niet antwoordde.
+  let b=null; const n=100+Math.floor(Math.random()*70); for(const x of [n,n+75])f('192.168.43.'+x+':18080').then(v=>{b=b===null?v:Math.min(b,v)});
   const a=await Promise.race([f(KAST),wacht(2500).then(()=>null)]);
   if(a===null){ac.abort();code='x';return false}
   const grens=a+Math.max(150,2*a); await wacht(Math.max(0,grens-(performance.now()-t0)));
@@ -77,7 +78,9 @@ async function internet(){const ac=new AbortController(),t=setTimeout(()=>ac.abo
   try{return (await fetch('manifest.json?net='+Date.now(),{cache:'no-store',signal:ac.signal})).ok}catch(e){return false}finally{clearTimeout(t)}}
 let bezig=false;
 async function kijk(){if(document.hidden||bezig)return;bezig=true;
-  try{const k=klop();stil=await proef();const er=stil||await k;if(document.hidden)return;
+  try{const k=klop();stil=await proef();let er=stil||await k;
+    // Pas geloven na een tweede keer. Valt de wifi net weg, dan lijkt het heel even of het kastje er is.
+    if(er&&!stil&&!bij){const c1=code;await wacht(2500);er=await klop();code=c1+' '+code}if(document.hidden)return;
     mis=er?0:mis+1; const was=bij; if(er||bij===null||mis>1)bij=er;
     if(was!==null&&was!==bij)hand=false; pas()}finally{bezig=false}}
 // Geen ledscherm: vanzelf op Alleen telefoon. Wel een ledscherm: vanzelf op Ledscherm.
