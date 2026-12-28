@@ -31,8 +31,9 @@ dialog button{min-height:50px;border-radius:12px;background:#38383f}
 .waar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#212126}
 .waar button{min-height:46px;border-radius:11px;color:#c4c1b8}
 .waar button[aria-pressed=true]{background:#ffb020;color:#17130a}
-/* staat nog niet op het kastje: alleen te zien bij Alleen telefoon */
-body:not(.tel) .nogniet{display:none}
+/* staat nog niet op het kastje: bij Ledscherm wel te zien, maar niet af te spelen */
+.later{display:none}body:not(.tel) .nogniet .later{display:block;font-size:13px;font-weight:500;color:#a9a69d}
+body:not(.tel) .nogniet .kies{opacity:.55}body:not(.tel) .nogniet .wis:not(.map){display:none}
 .tel .wis:not(.map){display:none}.tel .onder{min-height:48px}
 .tel .beeld.aan{border-color:#17171a}.tel .aan .naam{color:inherit}
 body.vol{overflow:hidden}
@@ -136,7 +137,7 @@ let map=lees('map','werk'); const MAPNAAM={werk:'Auto',prive:'Privé'};
 const mapVan=i=>i.map==='beide'?'beide':lees('mappen2',{})[i.id]||i.map||'prive';
 function mapOpen(){
   const tel2={werk:0,prive:0};
-  for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m!=='beide'&&m!==map; if(m!=='beide'&&!(i.klaar===false&&!tel))tel2[m]++;
+  for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m!=='beide'&&m!==map; if(m!=='beide')tel2[m]++;
     const b=d.querySelector('.map'); if(b)b.textContent='Naar '+MAPNAAM[m==='werk'?'prive':'werk']}
   for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('small').textContent=items?tel2[b.dataset.map]:''}}
 for(const b of document.querySelectorAll('#mappen button'))b.onclick=()=>{map=b.dataset.map;schrijf('map',map);mapOpen();zeg('Tik op een beeld');scrollTo(0,0)};
@@ -145,9 +146,9 @@ function toon(){
   for(const i of items.filter(i=>!weg.has(i.id))){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
     d.className='beeld'+(i.id===aan?' aan':'')+(i.klaar===false?' nogniet':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
-    o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n);if(i.map!=='beide'){const v=document.createElement('button');v.className='wis map';v.setAttribute('aria-label',i.naam+' naar de andere map');
+    o.className='onder';n.className='naam';n.textContent=i.naam;if(i.klaar===false){const z=document.createElement('span');z.className='later';z.textContent='Nog niet op het ledscherm';n.append(z)}w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n);if(i.map!=='beide'){const v=document.createElement('button');v.className='wis map';v.setAttribute('aria-label',i.naam+' naar de andere map');
       v.onclick=()=>{const naar=mapVan(i)==='werk'?'prive':'werk';schrijf('mappen2',{...lees('mappen2',{}),[i.id]:naar});mapOpen();zeg(i.naam+' staat nu in '+MAPNAAM[naar])};o.append(v)}o.append(w);d.append(k,o);
-    k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
+    k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}if(i.klaar===false){zeg(i.naam+' staat nog niet op het ledscherm');return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
   }

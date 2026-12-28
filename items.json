@@ -108,6 +108,15 @@
   "tel": "t/foto-kerstboom.mp4?v=7f3eb991"
  },
  {
+  "id": "led-foto-kerst-thuis",
+  "naam": "Foto kerst thuis",
+  "klaar": false,
+  "map": "prive",
+  "beeld": "p/foto-kerst-thuis.webp?v=01518530",
+  "film": "v/foto-kerst-thuis.mp4?v=189ab03e",
+  "tel": "t/foto-kerst-thuis.mp4?v=281fd448"
+ },
+ {
   "id": "led-duim-voorkant",
   "naam": "Duim Thanks",
   "klaar": true,
