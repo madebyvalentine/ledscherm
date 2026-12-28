@@ -3,6 +3,7 @@
   "id": "led-scherm-uit",
   "naam": "Scherm uit",
   "klaar": true,
+  "map": "beide",
   "beeld": "p/scherm-uit.webp?v=8ed727cb",
   "film": "v/scherm-uit.mp4?v=577e954b",
   "tel": "t/scherm-uit.mp4?v=7583eef6"
@@ -11,6 +12,7 @@
   "id": "led-reclamebord",
   "naam": "Reclamebord TBB",
   "klaar": true,
+  "map": "werk",
   "beeld": "p/reclamebord-3.webp?v=312b538c",
   "film": "v/reclamebord-3.mp4?v=9bd050c8",
   "tel": "t/reclamebord-3.mp4?v=1ca390f6"
@@ -19,6 +21,7 @@
   "id": "led-reclamebord-werk",
   "naam": "Aan het werk TBB",
   "klaar": true,
+  "map": "werk",
   "beeld": "p/reclamebord-werk.webp?v=2ed9477f",
   "film": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/d1e57ac0-2a1c-4c78-b6a1-c35209c21be4.mp4",
   "tel": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/e557032f-5006-4edf-ab57-2f7d265bbe76.mp4"
@@ -27,6 +30,7 @@
   "id": "led-boze-ogen-opletten-3",
   "naam": "Boze ogen Opletten",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/boze-ogen-opletten-5.webp?v=8c31494f",
   "film": "v/boze-ogen-opletten-5.mp4?v=7799ba72",
   "tel": "t/boze-ogen-opletten-5.mp4?v=2acdb9e6"
@@ -35,6 +39,7 @@
   "id": "led-boze-ogen-3",
   "naam": "Boze ogen",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/boze-ogen-4.webp?v=c1c53df8",
   "film": "v/boze-ogen-4.mp4?v=f8433b5a",
   "tel": "t/boze-ogen-4.mp4?v=7fcfd4b9"
@@ -43,6 +48,7 @@
   "id": "led-boze-ogen-angry",
   "naam": "Boze ogen Angry",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/boze-ogen-angry-2.webp?v=fef340e7",
   "film": "v/boze-ogen-angry-2.mp4?v=88124c69",
   "tel": "t/boze-ogen-angry-2.mp4?v=5c8d7f73"
@@ -51,6 +57,7 @@
   "id": "led-vriendelijke-ogen-thanks-3",
   "naam": "Vriendelijke ogen Thanks",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/vriendelijke-ogen-thanks-4.webp?v=2c51c969",
   "film": "v/vriendelijke-ogen-thanks-4.mp4?v=ff313c0e",
   "tel": "t/vriendelijke-ogen-thanks-4.mp4?v=0c890fab"
@@ -59,6 +66,7 @@
   "id": "led-lachende-mond-6",
   "naam": "Lachende mond",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/lachende-mond-9.webp?v=a7f0b568",
   "film": "v/lachende-mond-9.mp4?v=ad81b76e",
   "tel": "t/lachende-mond-9.mp4?v=5c1e8cc6"
@@ -67,6 +75,7 @@
   "id": "led-ogen-3",
   "naam": "Ogen",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/ogen-4.webp?v=e5db4942",
   "film": "v/ogen-4.mp4?v=e3dadbea",
   "tel": "t/ogen-4.mp4?v=b0401403"
@@ -75,6 +84,7 @@
   "id": "led-duim-omhoog",
   "naam": "Duim omhoog",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/duim-omhoog.webp?v=170e5b7b",
   "film": "v/duim-omhoog.mp4?v=520977c6",
   "tel": "t/duim-omhoog.mp4?v=8e61eb19"
@@ -83,6 +93,7 @@
   "id": "led-familiefoto",
   "naam": "Familiefoto",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/familiefoto.webp?v=d8b001c1",
   "film": "v/familiefoto.mp4?v=9c2751b9",
   "tel": "t/familiefoto.mp4?v=232dc646"
@@ -91,6 +102,7 @@
   "id": "led-foto-kerstboom",
   "naam": "Foto kerstboom",
   "klaar": false,
+  "map": "prive",
   "beeld": "p/foto-kerstboom.webp?v=22fd2bf1",
   "film": "v/foto-kerstboom.mp4?v=036739ab",
   "tel": "t/foto-kerstboom.mp4?v=7f3eb991"
@@ -99,6 +111,7 @@
   "id": "led-duim-voorkant",
   "naam": "Duim Thanks",
   "klaar": true,
+  "map": "prive",
   "beeld": "p/duim-voorkant.webp?v=199c6b9b",
   "film": "v/duim-voorkant.mp4?v=5d86231f",
   "tel": "t/duim-voorkant.mp4?v=0ed2e40c"
