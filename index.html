@@ -10,8 +10,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:#0b0b0d;color:#f3f1ec;font:600 17px/1.3 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 0;height:23px;white-space:nowrap;overflow:hidden}
-#code{font-weight:400;font-size:11px;line-height:14px;color:#6f6c65;padding:0 4px;height:50px;overflow:hidden}
+#status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 0;height:36px;white-space:nowrap;overflow:hidden}
 #lijst{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .beeld{border-radius:16px;overflow:hidden;background:#17171a;border:3px solid #17171a}
 .beeld.aan{border-color:#ffb020}
@@ -43,7 +42,7 @@ body.vol{overflow:hidden}
 @media (orientation:portrait){#vlak{width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
 </style></head><body>
 <div id="balk"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div></div>
-<p id="status" role="status">Laden</p><p id="code" aria-hidden="true"></p><main id="lijst"></main>
+<p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
@@ -52,7 +51,7 @@ const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let items=null, stil=false, teWissen=null, meld='';
 // bij: is het ledscherm gevonden? (null = nog niet gekeken) hand: heeft hij zelf op een knop gedrukt?
 let bij=null, mis=0, hand=false, wegSinds=0;
-const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ');$('code').textContent=metingen.join('  ')};
+const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ')};
 // Kan de telefoon het kastje op de achtergrond bereiken? Een plaatje van het kastje laadt dan gewoon.
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
