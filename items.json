@@ -101,7 +101,7 @@
  {
   "id": "led-foto-kerstboom",
   "naam": "Foto kerstboom",
-  "klaar": false,
+  "klaar": true,
   "map": "prive",
   "beeld": "p/foto-kerstboom.webp?v=22fd2bf1",
   "film": "v/foto-kerstboom.mp4?v=036739ab",
@@ -110,7 +110,7 @@
  {
   "id": "led-foto-kerst-thuis",
   "naam": "Foto kerst thuis",
-  "klaar": false,
+  "klaar": true,
   "map": "prive",
   "beeld": "p/foto-kerst-thuis.webp?v=01518530",
   "film": "v/foto-kerst-thuis.mp4?v=189ab03e",
