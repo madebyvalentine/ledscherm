@@ -88,6 +88,14 @@
   "tel": "t/familiefoto.mp4?v=232dc646"
  },
  {
+  "id": "led-foto-kerstboom",
+  "naam": "Foto kerstboom",
+  "klaar": false,
+  "beeld": "p/foto-kerstboom.webp?v=bd64cabf",
+  "film": "v/foto-kerstboom.mp4?v=4ada7b96",
+  "tel": "t/foto-kerstboom.mp4?v=f248bd21"
+ },
+ {
   "id": "led-duim-voorkant",
   "naam": "Duim Thanks",
   "klaar": true,
