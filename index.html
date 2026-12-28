@@ -58,22 +58,22 @@ const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
   i.src=BOX+'thumb/proef.jpg?t='+Date.now()})}
-// iPhone blokkeert dat plaatje. Dan: het kastje weigert een beveiligde verbinding meteen, een leeg adres
-// op hetzelfde netwerk antwoordt later of niet. Weigeren ze even snel, dan telt of er internet is: op de
-// wifi van het kastje is dat er niet. code = de gemeten tijden, om een fout op afstand te kunnen vinden.
-const KAST='192.168.43.1:18080', wacht=ms=>new Promise(k=>setTimeout(k,ms));
+// iPhone blokkeert dat plaatje. Dan kloppen we op drie poorten van het kastje en op twee lege adressen ernaast.
+// Een dichte poort van een kastje dat er is weigert meteen; een leeg adres antwoordt later of niet. Buiten de
+// wifi van het kastje gedragen ze zich allemaal gelijk. Op die wifi is ook geen internet: dat telt als tweede teken.
+// code = kast / dichte poort / 443 / leeg / leeg / internet, in ms, x = geen antwoord. Om op afstand te kunnen zoeken.
+const KAST='192.168.43.1', wacht=ms=>new Promise(k=>setTimeout(k,ms));
 let code='';
 async function klop(){
-  const ac=new AbortController(), t0=performance.now(), f=h=>fetch('https://'+h+'/?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>0,()=>0).then(()=>Math.round(performance.now()-t0));
-  // Elke keer twee andere lege adressen: een telefoon onthoudt even dat een adres niet antwoordde.
-  let b=null; const n=100+Math.floor(Math.random()*70); for(const x of [n,n+75])f('192.168.43.'+x+':18080').then(v=>{b=b===null?v:Math.min(b,v)});
-  const a=await Promise.race([f(KAST),wacht(2500).then(()=>null)]);
-  if(a===null){ac.abort();code='x';return false}
-  const grens=a+Math.max(150,2*a); await wacht(Math.max(0,grens-(performance.now()-t0)));
-  const later=b===null||b>=grens; ac.abort(); code=a+'-'+(b===null?'x':b);
-  if(later)return true;
-  if(!navigator.onLine){code+='-uit';return false}
-  const net=await internet(); code+=net?'-net':'-geen'; return !net}
+  const ac=new AbortController(), t0=performance.now(), v=[null,null,null,null,null];
+  // Elke keer andere lege adressen: een telefoon onthoudt even dat een adres niet antwoordde.
+  const n=100+Math.floor(Math.random()*70), wie=[KAST+':18080',KAST+':18081',KAST,'192.168.43.'+n+':18080','192.168.43.'+(n+75)+':18081'];
+  const alle=wie.map((h,i)=>fetch('https://'+h+'/?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>0,()=>0).then(()=>{if(!ac.signal.aborted)v[i]=Math.round(performance.now()-t0)}));
+  const net=navigator.onLine?internet():Promise.resolve(null);
+  await Promise.race([Promise.all(alle),wacht(2500)]); const w=[...v]; ac.abort(); const heeft=await net;
+  code=w.map(x=>x===null?'x':x).join('/')+(heeft===null?' uit':heeft?' net':' geen');
+  const leeg=Math.min(...w.slice(3).map(x=>x===null?9999:x)), snel=x=>x!==null&&x<900&&leeg>x+Math.max(250,2*x);
+  return snel(w[0])||(snel(w[1])&&snel(w[2]))||heeft===false}
 async function internet(){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3000);
   try{return (await fetch('manifest.json?net='+Date.now(),{cache:'no-store',signal:ac.signal})).ok}catch(e){return false}finally{clearTimeout(t)}}
 let bezig=false;
