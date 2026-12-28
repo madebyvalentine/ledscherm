@@ -10,7 +10,8 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:#0b0b0d;color:#f3f1ec;font:600 17px/1.3 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 14px;min-height:36px}
+#status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 0;height:23px;white-space:nowrap;overflow:hidden}
+#code{font-weight:400;font-size:11px;line-height:14px;color:#6f6c65;padding:0 4px;height:22px;white-space:nowrap;overflow:hidden}
 #lijst{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .beeld{border-radius:16px;overflow:hidden;background:#17171a;border:3px solid #17171a}
 .beeld.aan{border-color:#ffb020}
@@ -27,8 +28,7 @@ dialog p{font-weight:400;color:#c4c1b8;margin-bottom:20px}
 dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog button{min-height:50px;border-radius:12px;background:#38383f}
 #ja{background:#c9302a;color:#fff}
-#balk{position:sticky;top:0;z-index:5;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(env(safe-area-inset-top) + 14px) 14px 12px;background:#0b0b0d;transition:opacity .25s}
-#balk.weg{opacity:0}
+#balk{position:sticky;top:0;z-index:5;margin:calc(-14px - env(safe-area-inset-top)) -14px 0;padding:calc(env(safe-area-inset-top) + 14px) 14px 12px;background:#0b0b0d}
 .waar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#212126}
 .waar button{min-height:46px;border-radius:11px;color:#c4c1b8}
 .waar button[aria-pressed=true]{background:#ffb020;color:#17130a}
@@ -41,10 +41,9 @@ body.vol{overflow:hidden}
 #vlak img,#vlak video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#000;pointer-events:none}
 #vlak video{opacity:0}#vlak video.loopt{opacity:1}
 @media (orientation:portrait){#vlak{width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){#balk{transition:none}}
 </style></head><body>
 <div id="balk"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div></div>
-<p id="status" role="status">Laden</p><main id="lijst"></main>
+<p id="status" role="status">Laden</p><p id="code" aria-hidden="true"></p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
@@ -53,7 +52,7 @@ const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let items=null, stil=false, teWissen=null, meld='';
 // bij: is het ledscherm gevonden? (null = nog niet gekeken) hand: heeft hij zelf op een knop gedrukt?
 let bij=null, mis=0, hand=false, wegSinds=0;
-const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':(bij?'Ledscherm gevonden':'Geen ledscherm gevonden')+' ('+code+')'].filter(Boolean).join('. ')};
+const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ');$('code').textContent=code};
 // Kan de telefoon het kastje op de achtergrond bereiken? Een plaatje van het kastje laadt dan gewoon.
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
@@ -65,7 +64,7 @@ function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i
 const KAST='192.168.43.1', wacht=ms=>new Promise(k=>setTimeout(k,ms));
 let code='';
 async function klop(){
-  const ac=new AbortController(), t0=performance.now(), v=[null,null,null,null,null];
+  const ac=stop=new AbortController(), t0=performance.now(), v=[null,null,null,null,null];
   // Elke keer andere lege adressen: een telefoon onthoudt even dat een adres niet antwoordde.
   const n=100+Math.floor(Math.random()*70), wie=[KAST+':18080',KAST+':18081',KAST,'192.168.43.'+n+':18080','192.168.43.'+(n+75)+':18081'];
   const alle=wie.map((h,i)=>fetch('https://'+h+'/?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>0,()=>0).then(()=>{if(!ac.signal.aborted)v[i]=Math.round(performance.now()-t0)}));
@@ -76,11 +75,11 @@ async function klop(){
   return snel(w[0])||(snel(w[1])&&snel(w[2]))||heeft===false}
 async function internet(){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3000);
   try{return (await fetch('manifest.json?net='+Date.now(),{cache:'no-store',signal:ac.signal})).ok}catch(e){return false}finally{clearTimeout(t)}}
-let bezig=false;
-async function kijk(){if(document.hidden||bezig)return;bezig=true;
+let bezig=false, stilTot=0, stop=null;
+async function kijk(){if(document.hidden||bezig||Date.now()<stilTot)return;bezig=true;
   try{const k=klop();stil=await proef();let er=stil||await k;
     // Pas geloven na een tweede keer. Valt de wifi net weg, dan lijkt het heel even of het kastje er is.
-    if(er&&!stil&&!bij){const c1=code;await wacht(2500);er=await klop();code=c1+' '+code}if(document.hidden)return;
+    if(er&&!stil&&!bij){const c1=code;await wacht(2500);er=await klop();code=c1+' '+code}if(document.hidden||Date.now()<stilTot)return;
     mis=er?0:mis+1; const was=bij; if(er||bij===null||mis>1)bij=er;
     if(was!==null&&was!==bij)hand=false; pas()}finally{bezig=false}}
 // Geen ledscherm: vanzelf op Alleen telefoon. Wel een ledscherm: vanzelf op Ledscherm.
@@ -89,6 +88,7 @@ function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!$('vraag').o
 function terug(){if(document.hidden){wegSinds=Date.now();return}
   if(wegSinds&&Date.now()-wegSinds>60000){hand=false;bij=null;mis=0}kijk()}
 function stuur(pad){
+  stilTot=Date.now()+8000;if(stop)stop.abort();
   const url=BOX+pad;
   if(stil){new Image().src=url+'&t='+Date.now();return}
   // Lukt het niet op de achtergrond: open het antwoord en sluit het meteen weer.
@@ -99,19 +99,16 @@ const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
 let tel=true, sinds=0, wakker=null; const films={};
 function waar(t){tel=t;document.body.classList.toggle('tel',t);for(const b of document.querySelectorAll('.waar button'))b.setAttribute('aria-pressed',b.className==='optel'?t:!t)}
-// De knoppen gaan weg na een tik op een beeld. De eerste aanraking haalt ze terug en kiest nog niets.
-let verborgen=false;
-document.addEventListener('pointerdown',()=>{const b=$('balk');verborgen=b.classList.contains('weg');b.classList.remove('weg')},true);
-for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();if(verborgen)return;hand=true;waar(b.className==='optel');zeg(meld)};
+for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();hand=true;waar(b.className==='optel');zeg(meld)};
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
   const v=$('gv');$('gi').src=i.beeld;v.classList.remove('loopt');v.src=films[i.tel]||i.tel;v.muted=true;
   $('groot').hidden=false;document.body.classList.add('vol');sinds=Date.now();v.play().catch(()=>{});wakkerHouden();
 }
-function klein(){const v=$('gv');$('groot').hidden=true;document.body.classList.remove('vol');$('balk').classList.remove('weg');sinds=Date.now();v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
+function klein(){const v=$('gv');$('groot').hidden=true;document.body.classList.remove('vol');sinds=Date.now();v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
   if(wakker){wakker.release().catch(()=>{});wakker=null}}
 // Een tik op het beeld gaat terug naar het beginscherm. Een dubbele tik telt als een.
-$('groot').onclick=()=>{if(Date.now()-sinds>400)klein()};
+$('groot').onclick=()=>{if(Date.now()-sinds>250)klein()};
 $('gv').onplaying=()=>$('gv').classList.add('loopt');
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('groot').hidden)klein()});
@@ -126,7 +123,7 @@ function toon(){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
     d.className='beeld'+(i.id===aan?' aan':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n,w);d.append(k,o);
-    k.onclick=()=>{if(tel){if(Date.now()-sinds>400)groot(i);return}$('balk').classList.add('weg');stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
+    k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
   }
@@ -137,7 +134,7 @@ $('ja').onclick=()=>{const i=teWissen;$('vraag').close();if(!i)return;teWissen=n
   schrijf('weg',[...new Set([...lees('weg',[]),i.id])]);zeg(i.naam+' is verwijderd');toon()};
 async function start(){
   waar(tel);
-  kijk();document.addEventListener('visibilitychange',terug);setInterval(kijk,5000);
+  kijk();document.addEventListener('visibilitychange',terug);let tel5=0;setInterval(()=>{if(!bij||++tel5%2)kijk()},5000);
   if(!('caches' in window)){items=await (await fetch('items.json')).json();toon();zeg('Tik op een beeld');return}
   const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
   try{if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}
