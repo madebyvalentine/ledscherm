@@ -11,7 +11,7 @@
 body{background:#0b0b0d;color:#f3f1ec;font:600 17px/1.3 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #status{font-weight:500;font-size:15px;color:#a9a69d;padding:2px 4px 0;height:23px;white-space:nowrap;overflow:hidden}
-#code{font-weight:400;font-size:11px;line-height:14px;color:#6f6c65;padding:0 4px;height:22px;white-space:nowrap;overflow:hidden}
+#code{font-weight:400;font-size:11px;line-height:14px;color:#6f6c65;padding:0 4px;height:50px;overflow:hidden}
 #lijst{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .beeld{border-radius:16px;overflow:hidden;background:#17171a;border:3px solid #17171a}
 .beeld.aan{border-color:#ffb020}
@@ -52,7 +52,7 @@ const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let items=null, stil=false, teWissen=null, meld='';
 // bij: is het ledscherm gevonden? (null = nog niet gekeken) hand: heeft hij zelf op een knop gedrukt?
 let bij=null, mis=0, hand=false, wegSinds=0;
-const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ');$('code').textContent=code};
+const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ');$('code').textContent=metingen.join('  ')};
 // Kan de telefoon het kastje op de achtergrond bereiken? Een plaatje van het kastje laadt dan gewoon.
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
@@ -62,7 +62,7 @@ function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i
 // wifi van het kastje gedragen ze zich allemaal gelijk. Op die wifi is ook geen internet: dat telt als tweede teken.
 // code = kast / dichte poort / 443 / leeg / leeg / internet, in ms, x = geen antwoord. Om op afstand te kunnen zoeken.
 const KAST='192.168.43.1', wacht=ms=>new Promise(k=>setTimeout(k,ms));
-let code='';
+let code='', metingen=[];
 async function klop(){
   const ac=stop=new AbortController(), t0=performance.now(), v=[null,null,null,null,null];
   // Elke keer andere lege adressen: een telefoon onthoudt even dat een adres niet antwoordde.
@@ -72,14 +72,17 @@ async function klop(){
   await Promise.race([Promise.all(alle),wacht(2500)]); const w=[...v]; ac.abort(); const heeft=await net;
   code=w.map(x=>x===null?'x':x).join('/')+(heeft===null?' uit':heeft?' net':' geen');
   const leeg=Math.min(...w.slice(3).map(x=>x===null?9999:x)), snel=x=>x!==null&&x<900&&leeg>x+Math.max(250,2*x);
-  return snel(w[0])||(snel(w[1])&&snel(w[2]))||heeft===false}
+  // Twee van de drie poorten moeten meteen weigeren. Zonder internet telt ook: het kastje neemt op maar praat niet
+  // (x), want zonder enige verbinding weigert de telefoon zelf, en dan alle adressen even snel.
+  const ja=w.slice(0,3).filter(snel).length>1||(heeft===false&&w[0]===null);
+  metingen=[(ja?'+':'-')+code,...metingen].slice(0,6); return ja}
 async function internet(){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3000);
   try{return (await fetch('manifest.json?net='+Date.now(),{cache:'no-store',signal:ac.signal})).ok}catch(e){return false}finally{clearTimeout(t)}}
 let bezig=false, stilTot=0, stop=null;
 async function kijk(){if(document.hidden||bezig||Date.now()<stilTot)return;bezig=true;
   try{const k=klop();stil=await proef();let er=stil||await k;
     // Pas geloven na een tweede keer. Valt de wifi net weg, dan lijkt het heel even of het kastje er is.
-    if(er&&!stil&&!bij){const c1=code;await wacht(2500);er=await klop();code=c1+' '+code}if(document.hidden||Date.now()<stilTot)return;
+    if(er&&!stil&&!bij){await wacht(2500);er=await klop()}if(document.hidden||Date.now()<stilTot)return;
     mis=er?0:mis+1; const was=bij; if(er||bij===null||mis>1)bij=er;
     if(was!==null&&was!==bij)hand=false; pas();
     // Een keer gemist: meteen nog eens kijken, dan staat hij snel op Alleen telefoon.
