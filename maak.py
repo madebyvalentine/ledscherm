@@ -10,6 +10,6 @@ ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5
 # Scherpe versie voor 'Alleen telefoon' (1032x516). Staat in t/, of op een ander adres.
 TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/e557032f-5006-4edf-ab57-2f7d265bbe76.mp4"}
 # Map in de app: werk, prive of beide. Wat hier niet staat is werk. Hij kan ze in de app zelf verplaatsen.
-MAP={"scherm-uit":"beide","foto-kerstboom":"prive"}
+MAP={"scherm-uit":"beide","foto-kerstboom":"prive","familiefoto":"prive"}
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"map":MAP.get(k,"werk"),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)

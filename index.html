@@ -133,7 +133,7 @@ async function haalFilms(c){for(const i of items){if(!i.tel||films[i.tel])contin
   films[i.tel]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){}}}
 // Mappen: elk beeld staat in Auto (sleutel: werk) of Prive. Wat hij zelf verplaatst, onthoudt de telefoon. 'Scherm uit' staat in allebei.
 let map=lees('map','werk'); const MAPNAAM={werk:'Auto',prive:'Privé'};
-const mapVan=i=>i.map==='beide'?'beide':lees('mappen',{})[i.id]||i.map||'prive';
+const mapVan=i=>i.map==='beide'?'beide':lees('mappen2',{})[i.id]||i.map||'prive';
 function mapOpen(){
   const tel2={werk:0,prive:0};
   for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m!=='beide'&&m!==map; if(m!=='beide'&&!(i.klaar===false&&!tel))tel2[m]++;
@@ -146,7 +146,7 @@ function toon(){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
     d.className='beeld'+(i.id===aan?' aan':'')+(i.klaar===false?' nogniet':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n);if(i.map!=='beide'){const v=document.createElement('button');v.className='wis map';v.setAttribute('aria-label',i.naam+' naar de andere map');
-      v.onclick=()=>{const naar=mapVan(i)==='werk'?'prive':'werk';schrijf('mappen',{...lees('mappen',{}),[i.id]:naar});mapOpen();zeg(i.naam+' staat nu in '+MAPNAAM[naar])};o.append(v)}o.append(w);d.append(k,o);
+      v.onclick=()=>{const naar=mapVan(i)==='werk'?'prive':'werk';schrijf('mappen2',{...lees('mappen2',{}),[i.id]:naar});mapOpen();zeg(i.naam+' staat nu in '+MAPNAAM[naar])};o.append(v)}o.append(w);d.append(k,o);
     k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
