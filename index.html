@@ -81,7 +81,9 @@ async function kijk(){if(document.hidden||bezig||Date.now()<stilTot)return;bezig
     // Pas geloven na een tweede keer. Valt de wifi net weg, dan lijkt het heel even of het kastje er is.
     if(er&&!stil&&!bij){const c1=code;await wacht(2500);er=await klop();code=c1+' '+code}if(document.hidden||Date.now()<stilTot)return;
     mis=er?0:mis+1; const was=bij; if(er||bij===null||mis>1)bij=er;
-    if(was!==null&&was!==bij)hand=false; pas()}finally{bezig=false}}
+    if(was!==null&&was!==bij)hand=false; pas();
+    // Een keer gemist: meteen nog eens kijken, dan staat hij snel op Alleen telefoon.
+    if(bij&&!er)setTimeout(kijk,1000)}finally{bezig=false}}
 // Geen ledscherm: vanzelf op Alleen telefoon. Wel een ledscherm: vanzelf op Ledscherm.
 // Een eigen keuze blijft staan tot de verbinding met het ledscherm komt of wegvalt.
 function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!$('vraag').open)waar(!bij);zeg(meld)}
@@ -134,7 +136,7 @@ $('ja').onclick=()=>{const i=teWissen;$('vraag').close();if(!i)return;teWissen=n
   schrijf('weg',[...new Set([...lees('weg',[]),i.id])]);zeg(i.naam+' is verwijderd');toon()};
 async function start(){
   waar(tel);
-  kijk();document.addEventListener('visibilitychange',terug);let tel5=0;setInterval(()=>{if(!bij||++tel5%2)kijk()},5000);
+  kijk();document.addEventListener('visibilitychange',terug);setInterval(kijk,5000);
   if(!('caches' in window)){items=await (await fetch('items.json')).json();toon();zeg('Tik op een beeld');return}
   const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
   try{if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}
