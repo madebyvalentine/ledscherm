@@ -53,12 +53,30 @@ body.vol{overflow:hidden}
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
 const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, schrijf=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let items=null, stil=false, teWissen=null, meld='';
-const zeg=t=>{meld=t;$('status').textContent=t};
+// bij: is het ledscherm gevonden? (null = nog niet gekeken) hand: heeft hij zelf op een knop gedrukt?
+let bij=null, mis=0, hand=false, wegSinds=0;
+const zeg=t=>{meld=t;$('status').textContent=[t||'Laden',bij===null||(hand&&!tel&&!bij)?'':bij?'Ledscherm gevonden':'Geen ledscherm gevonden'].filter(Boolean).join('. ')};
 // Kan de telefoon het kastje op de achtergrond bereiken? Een plaatje van het kastje laadt dan gewoon.
 function proef(){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},2500);
   i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};
   i.src=BOX+'thumb/proef.jpg?t='+Date.now()})}
-async function kijk(){if(document.hidden)return;stil=await proef()}
+// iPhone blokkeert dat plaatje. Dan: het kastje weigert een beveiligde verbinding meteen, een leeg adres
+// op hetzelfde netwerk antwoordt niet. Weigeren ze allebei even snel, dan is het kastje er niet.
+const KAST='192.168.43.1:18080', LEEG='192.168.43.77:18080', wacht=ms=>new Promise(k=>setTimeout(k,ms));
+async function klop(){
+  const ac=new AbortController(), f=h=>fetch('https://'+h+'/?t='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ac.signal}).then(()=>true,()=>true);
+  let leeg=false; f(LEEG).then(()=>{leeg=true});
+  const er=await Promise.race([f(KAST),wacht(2500).then(()=>false)]);
+  if(er)await wacht(300);
+  const uit=er&&!leeg; ac.abort(); return uit}
+let bezig=false;
+async function kijk(){if(document.hidden||bezig)return;bezig=true;
+  try{const k=klop();stil=await proef();const er=stil||await k;if(document.hidden)return;
+    mis=er?0:mis+1; if(er||bij===null||mis>1)bij=er; pas()}finally{bezig=false}}
+// Geen ledscherm: vanzelf op Alleen telefoon. Wel een ledscherm: vanzelf op Ledscherm. Een eigen keuze gaat voor.
+function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!$('vraag').open)waar(!bij);zeg(meld)}
+function terug(){if(document.hidden){wegSinds=Date.now();return}
+  if(wegSinds&&Date.now()-wegSinds>60000){hand=false;bij=null;mis=0}kijk()}
 function stuur(pad){
   const url=BOX+pad;
   if(stil){new Image().src=url+'&t='+Date.now();return}
@@ -68,12 +86,12 @@ function stuur(pad){
 }
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
-let tel=lees('tel',false), klok=0, wakker=null; const films={};
-function waar(t){tel=t;schrijf('tel',t);document.body.classList.toggle('tel',t);for(const b of document.querySelectorAll('.waar button'))b.setAttribute('aria-pressed',b.className==='optel'?t:!t)}
+let tel=true, klok=0, wakker=null; const films={};
+function waar(t){tel=t;document.body.classList.toggle('tel',t);for(const b of document.querySelectorAll('.waar button'))b.setAttribute('aria-pressed',b.className==='optel'?t:!t)}
 // De knoppen gaan weg na een tik op een beeld. De eerste aanraking haalt ze terug en kiest nog niets.
 let verborgen=false;
 document.addEventListener('pointerdown',()=>{const b=$('groot').hidden?$('balk'):$('boven');verborgen=b.classList.contains('weg');b.classList.remove('weg');if(!$('groot').hidden)knop()},true);
-for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();if(verborgen)return;waar(b.className==='optel');if(!$('groot').hidden)klein()};
+for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();if(verborgen)return;hand=true;waar(b.className==='optel');zeg(meld);if(!$('groot').hidden)klein()};
 function knop(){clearTimeout(klok);$('boven').classList.remove('weg');klok=setTimeout(()=>$('boven').classList.add('weg'),5000)}
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
@@ -107,7 +125,7 @@ $('ja').onclick=()=>{const i=teWissen;$('vraag').close();if(!i)return;teWissen=n
   schrijf('weg',[...new Set([...lees('weg',[]),i.id])]);zeg(i.naam+' is verwijderd');toon()};
 async function start(){
   waar(tel);
-  kijk();document.addEventListener('visibilitychange',kijk);setInterval(()=>{if(!stil)kijk()},5000);
+  kijk();document.addEventListener('visibilitychange',terug);setInterval(kijk,10000);
   if(!('caches' in window)){items=await (await fetch('items.json')).json();toon();zeg('Tik op een beeld');return}
   const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
   try{if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){}
@@ -122,7 +140,7 @@ async function start(){
     await c.put('items.json',new Response(tekst,{headers:{'Content-Type':'application/json'}}));
     const houd=new Set(nieuw.flatMap(i=>[i.beeld,i.tel].filter(Boolean)).map(u=>new URL(u,location).href)); houd.add(new URL('items.json',location).href);
     for(const k of await c.keys())if(!houd.has(k.url))await c.delete(k);
-    const anders=JSON.stringify(items)!==JSON.stringify(nieuw); items=nieuw; zeg('Alles is geladen. Tik op een beeld'); if(anders)toon();
+    const anders=JSON.stringify(items)!==JSON.stringify(nieuw); items=nieuw; zeg('Tik op een beeld'); if(anders)toon();
   }catch(e){ zeg(items?'Tik op een beeld':'Open de app eerst een keer met internet') }
   if(items)haalFilms(c);
 }
