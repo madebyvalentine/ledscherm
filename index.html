@@ -31,6 +31,8 @@ dialog button{min-height:50px;border-radius:12px;background:#38383f}
 .waar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#212126}
 .waar button{min-height:46px;border-radius:11px;color:#c4c1b8}
 .waar button[aria-pressed=true]{background:#ffb020;color:#17130a}
+/* staat nog niet op het kastje: alleen te zien bij Alleen telefoon */
+body:not(.tel) .nogniet{display:none}
 .tel .wis{display:none}.tel .onder{min-height:48px}
 .tel .beeld.aan{border-color:#17171a}.tel .aan .naam{color:inherit}
 body.vol{overflow:hidden}
@@ -123,9 +125,9 @@ async function haalFilms(c){for(const i of items){if(!i.tel||films[i.tel])contin
   films[i.tel]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){}}}
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
-  for(const i of items.filter(i=>i.klaar!==false&&!weg.has(i.id))){
+  for(const i of items.filter(i=>!weg.has(i.id))){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
-    d.className='beeld'+(i.id===aan?' aan':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
+    d.className='beeld'+(i.id===aan?' aan':'')+(i.klaar===false?' nogniet':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n,w);d.append(k,o);
     k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
