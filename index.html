@@ -51,9 +51,15 @@ body.vol{overflow:hidden}
 .beeld[hidden]{display:none}
 .map{margin-left:auto;color:#ffc65c}
 .onder{gap:0;padding-right:4px}.naam{line-height:1.2;padding:6px 0}.wis{white-space:nowrap;padding:0 10px;font-size:14.5px}
+#fel{margin:0 0 18px;padding:12px 14px 14px;border-radius:16px;background:#17171a}
+.tel #fel{display:none}
+#fel h2{margin:0 0 10px;font-size:16px;font-weight:600}
+#fel div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#fel button{min-height:50px;border-radius:12px;background:#2b2b31;color:#e8e5dc;font-size:16px;padding:0}
+#fel button[aria-pressed=true]{background:#ffb020;color:#17130a}
 </style></head><body>
 <div id="balk"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div><div id="mappen" role="group" aria-label="Map"><button data-map="werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Auto <small></small></button><button data-map="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Privé <small></small></button></div></div>
-<p id="status" role="status">Laden</p><main id="lijst"></main>
+<p id="status" role="status">Laden</p><section id="fel" aria-labelledby="ft"><h2 id="ft">Helderheid</h2><div><button data-fel="10">10%</button><button data-fel="25">25%</button><button data-fel="50">50%</button><button data-fel="75">75%</button><button data-fel="100">100%</button></div></section><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
@@ -141,6 +147,10 @@ function mapOpen(){
     const b=d.querySelector('.map'); if(b)b.textContent='Naar '+MAPNAAM[m==='werk'?'prive':'werk']}
   for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('small').textContent=items?tel2[b.dataset.map]:''}}
 for(const b of document.querySelectorAll('#mappen button'))b.onclick=()=>{map=b.dataset.map;schrijf('map',map);mapOpen();zeg('Tik op een beeld');scrollTo(0,0)};
+// Helderheid van het ledscherm. De app onthoudt de laatste keuze; 0 zit er niet bij, daarvoor is Scherm uit.
+function felToon(){for(const b of document.querySelectorAll('#fel button'))b.setAttribute('aria-pressed',+b.dataset.fel===lees('fel',0))}
+for(const b of document.querySelectorAll('#fel button'))b.onclick=()=>{const v=+b.dataset.fel;stuur('setting/bright?'+q({bright:v}));schrijf('fel',v);felToon();zeg('Helderheid '+v+'%')};
+felToon();
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
   for(const i of items.filter(i=>!weg.has(i.id))){
