@@ -60,12 +60,12 @@ body.vol{overflow:hidden}
 #schuif::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 #schuif:focus-visible{outline:2px solid #ffb020;outline-offset:2px;border-radius:12px}
 #fe{display:flex;justify-content:space-between;color:#a9a69d;font-size:14px;margin-bottom:18px}
-#inst button{display:block;width:100%;margin-top:8px}#inst button[hidden]{display:none}#zet{background:#ffb020!important;color:#17130a!important}
+#inst button{display:block;width:100%;margin-top:8px}#zet{background:#ffb020;color:#17130a}#inst #zet.al{background:#2b2b31;color:#a9a69d}
 </style></head><body>
 <div id="balk"><div id="kop"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div><button id="tand" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.34 4.79L10.58 1.90L13.42 1.90L13.66 4.79L15.92 5.72L18.14 3.85L20.15 5.86L18.28 8.08L19.21 10.34L22.10 10.58L22.10 13.42L19.21 13.66L18.28 15.92L20.15 18.14L18.14 20.15L15.92 18.28L13.66 19.21L13.42 22.10L10.58 22.10L10.34 19.21L8.08 18.28L5.86 20.15L3.85 18.14L5.72 15.92L4.79 13.66L1.90 13.42L1.90 10.58L4.79 10.34L5.72 8.08L3.85 5.86L5.86 3.85L8.08 5.72ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8Z"/></svg></button></div><div id="mappen" role="group" aria-label="Map"><button data-map="werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Auto <small></small></button><button data-map="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Privé <small></small></button></div></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
-<dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet" hidden></button><button id="klaar">Klaar</button></dialog>
+<dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button><button id="klaar">Sluiten</button></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -116,11 +116,10 @@ function terug(){if(document.hidden){wegSinds=Date.now();return}
 function stuur(pad){
   stilTot=Date.now()+8000;if(stop)stop.abort();
   const url=BOX+pad;
-  if(stil){new Image().src=url+'&t='+Date.now();return true}
+  if(stil){new Image().src=url+'&t='+Date.now();return}
   // Lukt het niet op de achtergrond: open het antwoord en sluit het meteen weer.
   const w=window.open(url,'ledscherm');
   if(w)for(const ms of [900,1600,2600])setTimeout(()=>{try{w.close()}catch(e){}},ms);
-  return !!w;
 }
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
@@ -153,14 +152,15 @@ function mapOpen(){
     const b=d.querySelector('.map'); if(b)b.textContent='Naar '+MAPNAAM[m==='werk'?'prive':'werk']}
   for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('small').textContent=items?tel2[b.dataset.map]:''}}
 for(const b of document.querySelectorAll('#mappen button'))b.onclick=()=>{map=b.dataset.map;schrijf('map',map);mapOpen();zeg('Tik op een beeld');scrollTo(0,0)};
-// Helderheid van het ledscherm, achter het tandwiel. Versturen gebeurt bij loslaten van het schuifje.
+// Helderheid van het ledscherm, achter het tandwiel. Versturen gebeurt met een tik op de gele knop: bij het
+// loslaten van het schuifje vraagt iPhone eerst of er een pop-up mag. Kan het op de achtergrond, dan wel meteen.
 // De app onthoudt de laatste stand; 0 zit er niet bij, daarvoor is Scherm uit.
 let felUit=null;
-function felToon(){const v=+$('schuif').value;$('felw').textContent=v+'%';$('schuif').style.setProperty('--p',((v-5)/95*100)+'%');$('zet').textContent='Zet op '+v+'%'}
-function felStuur(){const v=+$('schuif').value;if(v===felUit)return;
-  if(stuur('setting/bright?'+q({bright:v}))){felUit=v;schrijf('fel',v);$('zet').hidden=true;zeg('Helderheid '+v+'%')}else $('zet').hidden=false}
-$('schuif').oninput=()=>{felUit=null;felToon()};$('schuif').addEventListener('touchend',felStuur);$('schuif').onchange=felStuur;$('zet').onclick=felStuur;
-$('tand').onclick=()=>{felUit=$('schuif').value=lees('fel',100);felUit=+felUit;$('zet').hidden=true;felToon();$('inst').showModal();$('klaar').focus()};
+function felToon(){const v=+$('schuif').value, al=v===felUit;$('felw').textContent=v+'%';$('schuif').style.setProperty('--p',((v-5)/95*100)+'%');
+  $('zet').textContent=al?'Staat op '+v+'%':'Zet op '+v+'%';$('zet').classList.toggle('al',al)}
+function felStuur(){const v=+$('schuif').value;stuur('setting/bright?'+q({bright:v}));felUit=v;schrijf('fel',v);felToon();zeg('Helderheid '+v+'%')}
+$('schuif').oninput=felToon;$('schuif').onchange=()=>{if(stil)felStuur()};$('zet').onclick=felStuur;
+$('tand').onclick=()=>{felUit=lees('fel',100);$('schuif').value=felUit;felToon();$('inst').showModal();$('klaar').focus()};
 $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('inst'))$('inst').close()};
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
