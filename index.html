@@ -162,6 +162,9 @@ function felStuur(){const v=+$('schuif').value;stuur('setting/bright?'+q({bright
 $('schuif').oninput=felToon;$('schuif').onchange=()=>{if(stil)felStuur()};$('zet').onclick=felStuur;
 $('tand').onclick=()=>{felUit=lees('fel',100);$('schuif').value=felUit;felToon();$('inst').showModal();$('klaar').focus()};
 $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('inst'))$('inst').close()};
+// Scherm uit laat het beeld dat aanstaat zacht doven: elk beeld heeft daarvoor een eigen uit-film op het kastje.
+function speel(i){const nu=i.id==='led-scherm-uit'&&items.find(x=>x.id===lees('aan',null)&&x.dooft);
+  stuur('program/play?'+q(nu?{id:'uit-'+nu.id.slice(4),name:'Uit '+nu.naam}:{id:i.id,name:i.naam}))}
 function toon(){
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
   for(const i of items.filter(i=>!weg.has(i.id))){
@@ -169,7 +172,7 @@ function toon(){
     d.className='beeld'+(i.id===aan?' aan':'')+(i.klaar===false?' nogniet':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;if(i.klaar===false){const z=document.createElement('span');z.className='later';z.textContent='Nog niet op het ledscherm';n.append(z)}w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n);if(i.map!=='beide'){const v=document.createElement('button');v.className='wis map';v.setAttribute('aria-label',i.naam+' naar de andere map');
       v.onclick=()=>{const naar=mapVan(i)==='werk'?'prive':'werk';schrijf('mappen2',{...lees('mappen2',{}),[i.id]:naar});mapOpen();zeg(i.naam+' staat nu in '+MAPNAAM[naar])};o.append(v)}o.append(w);d.append(k,o);
-    k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}if(i.klaar===false){zeg(i.naam+' staat nog niet op het ledscherm');return}stuur('program/play?'+q({id:i.id,name:i.naam}));schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
+    k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}if(i.klaar===false){zeg(i.naam+' staat nog niet op het ledscherm');return}speel(i);schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
   }
