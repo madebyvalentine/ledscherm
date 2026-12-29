@@ -6,10 +6,11 @@ const base='http://192.168.43.1:18080',src='https://madebyvalentine.github.io/le
 const lijst=async()=>(await (await fetch(base+'/programsSimple')).json()).data;
 const uit={gezet:[],fouten:[]};
 const items=await (await fetch(src+'items.json?net='+Date.now(),{cache:'no-store'})).json();
+const extra=await (await fetch(src+'uit.json?net='+Date.now(),{cache:'no-store'})).json();
 const al=new Set((await lijst()).map(p=>p.id)); let k=0; const uid=()=>'c-'+Date.now()+'-'+(k++);
 document.body.innerHTML='';document.body.style.cssText='background:#444;margin:8px;display:flex;flex-wrap:wrap;gap:8px';
 const nieuw=new Set(window.LED_NIEUW||[]);
-for(const it of items.filter(i=>nieuw.has(i.id))){try{
+for(const it of [...items,...extra].filter(i=>nieuw.has(i.id))){try{
  const u=new Uint8Array(await (await fetch(new URL(it.film,src))).arrayBuffer()),file=it.id+'.mp4',m=md5(u.slice(0,1048576)),key=m+'-'+u.length;
  const dur=await new Promise((ok,nee)=>{const v=document.createElement('video');v.onloadedmetadata=()=>ok(Math.round(v.duration*1000));v.onerror=()=>nee('film onleesbaar');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))});
  const fd=new FormData();fd.append('file',new Blob([u],{type:'video/mp4'}),file);
@@ -20,5 +21,5 @@ for(const it of items.filter(i=>nieuw.has(i.id))){try{
  const c=document.createElement('canvas');c.width=344;c.height=172;c.getContext('2d').drawImage(await createImageBitmap(await (await fetch(base+'/logoRaw?'+Date.now())).blob()),0,0);document.body.append(c);
  uit.gezet.push([it.id,(await lijst()).some(x=>x.id===it.id&&x.play)]);
 }catch(e){uit.fouten.push([it.id,String(e)])}}
-const nu=await lijst();uit.opScherm=nu.map(p=>[p.id,p.name,p.play]);uit.doorGebruikerGewist=items.filter(i=>!nu.some(p=>p.id===i.id)).map(i=>i.id);uit.nietInApp=nu.filter(p=>!items.some(i=>i.id===p.id)).map(p=>p.id);
+const nu=await lijst();uit.opScherm=nu.map(p=>[p.id,p.name,p.play]);uit.doorGebruikerGewist=items.filter(i=>!nu.some(p=>p.id===i.id)).map(i=>i.id);uit.nietInApp=nu.filter(p=>![...items,...extra].some(i=>i.id===p.id)).map(p=>p.id);
 return uit})()

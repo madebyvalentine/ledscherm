@@ -13,3 +13,5 @@ TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJX
 MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive"}
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"map":MAP.get(k,"werk"),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
+# Uit-films (u/, gemaakt met uit.py): Scherm uit speelt die van het beeld dat aanstaat, zodat het zacht dooft.
+json.dump([{"id":"uit-"+VAST.get(k,"led-"+k)[4:],"naam":"Uit "+v,"film":f"u/{k}.mp4?v={h(f'u/{k}.mp4')}"} for k,v in N.items() if os.path.exists(f'u/{k}.mp4')],open("uit.json","w"),ensure_ascii=False,indent=1)
