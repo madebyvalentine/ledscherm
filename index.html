@@ -207,7 +207,7 @@ function showLed(){
   const mag=zichtbaar(), l=reeks.map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
   // Elke andere lijst krijgt een eigen plek op het kastje. Een lijst die er al staat, hoeft niet nog eens verstuurd.
   const merk=l.map(i=>i.doos).join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
-  const nr='show-'+kort.toString(36), op=lees('shows',[]);
+  const nr='show-'+kort.toString(36), op=[...lees('shows',[]),'show-1pn8l61'];  // die laatste is vanaf de pc op het kastje gezet
   const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
   if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow'}));klaar();return}
   const J=JSON.stringify, p={id:nr,name:'Slideshow',width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
