@@ -339,7 +339,15 @@ $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('
 // Scherm uit laat het beeld dat aanstaat zacht doven: elk beeld heeft daarvoor een eigen uit-film op het kastje.
 function speel(i){const nu=i.id==='led-scherm-uit'&&items.find(x=>x.id===lees('aan',null)&&x.dooft);
   stuur('program/play?'+q(nu?{id:'uit-'+nu.id.slice(4),name:'Uit '+nu.naam}:{id:i.id,name:i.naam}))}
+// Een nieuw beeld kan een gewenste map op naam meekrijgen (mapnaam). De mappen staan alleen op de telefoon: hij zoekt
+// daar de map met die naam, of maakt hem. Dat gebeurt 1 keer per beeld; daarna beslist hij zelf.
+function mapWens(){const kaal=t=>t.toLowerCase().replace(/[^a-z]/g,''),klaar=lees('mapwens',[]);
+  for(const i of items){if(!i.mapnaam||klaar.includes(i.id))continue;const K=Object.keys(MAPNAAM),w=kaal(i.mapnaam),d=i.mapnaam.toLowerCase().split(' ');
+    let k=K.find(x=>kaal(MAPNAAM[x])===w)||K.find(x=>d.every(z=>MAPNAAM[x].toLowerCase().includes(z)));
+    if(!k){k='m'+Date.now().toString(36);MAPNAAM[k]=i.mapnaam;schrijf('mapnamen',MAPNAAM)}
+    schrijf('mappen2',{...lees('mappen2',{}),[i.id]:k});klaar.push(i.id);schrijf('mapwens',klaar)}}
 function toon(){
+  mapWens();
   const weg=new Set(lees('weg',[])), aan=lees('aan',null); lijst.textContent='';
   for(const i of items.filter(i=>!weg.has(i.id))){
     const d=document.createElement('div'),k=document.createElement('button'),im=document.createElement('img'),o=document.createElement('div'),n=document.createElement('span'),w=document.createElement('button');
