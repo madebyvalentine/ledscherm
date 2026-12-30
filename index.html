@@ -233,7 +233,7 @@ function showLed(){
   // Tussen elke twee beelden komt een overgang: het vorige blijft staan tot het nieuwe er helemaal overheen is.
   const F=[];l.forEach((i,n)=>{const v=l[(n+l.length-1)%l.length];if(l.length>1){if(i.van&&i.van[v.id])F.push(i.van[v.id]);F.push(i.romp||i.doos)}else F.push(i.doos)});
   const merk=F.join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
-  const nr='show-'+kort.toString(36), op=lees('shows3',[]);
+  const nr='show-'+kort.toString(36), op=[...lees('shows3',[]),'show-rryll1','show-138orcr','show-uwgopi'];  // die drie zijn vanaf de pc gezet
   const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
   if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow '+nr}));klaar();return}
   const J=JSON.stringify, p={id:nr,name:'Slideshow '+nr,width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
