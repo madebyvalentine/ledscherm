@@ -83,7 +83,7 @@ body.vol{overflow:hidden}
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="klaar">Sluiten</button></dialog>
-<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Op het ledscherm speelt elk beeld helemaal af en komt dan het volgende.</p><div class="knop"><button id="start"></button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -205,6 +205,9 @@ function showStap(){const l=reeks.map(id=>items.find(i=>i.id===id)).filter(Boole
 function showLed(){
   stilTot=Date.now()+9000;if(stop)stop.abort();
   const mag=zichtbaar(), l=reeks.map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
+  const klaar=()=>{schrijf('aan','show-1');for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
+  // Staat deze lijst al op het kastje, dan is afspelen genoeg en vraagt iPhone niets.
+  const merk=l.map(i=>i.doos).join(); if(lees('showop','')===merk){stuur('program/play?'+q({id:'show-1',name:'Slideshow'}));klaar();return}
   const J=JSON.stringify, p={id:'show-1',name:'Slideshow',width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
     property:J({backgroundColor:0,discountType:0,discountValue:0,marqueeDensity:0,marqueeMode:0,marqueeSpeed:0,marqueeStyle:0,marqueeWidth:0,audioMd5s:[]}),
     windows:[{id:'show-w',x:0,y:0,width:512,height:512,mediaIndex:0,effectType:0,effectProperty:J({style:'m_1_1_64.bmp',dir:1,speed:1,bgStyle:0,bgSpeed:3,bgFireWorksWidth:2,bgFireWorksHeight:2,bgAnimSize:20,bgAnimNum:30,rotation:0}),
@@ -212,8 +215,13 @@ function showLed(){
         property:J({scaleType:1,volume:100,anim:'NONE',enterTime:2000,cropLeft:0,cropRight:0,cropTop:0,cropBottom:0,rotation:0,playCount:0,startTime:0,endTime:0,isVolumeGradual:false,alpha:1})}})}]};
   const f=document.createElement('form'),v=document.createElement('input'),w=window.open('about:blank','ledscherm');
   f.action=BOX+'uploadProgram';f.method='post';f.enctype='text/plain';f.target='ledscherm';f.hidden=true;v.type='hidden';v.name=J(p).slice(0,-1)+',"x":"';v.value='"}';f.append(v);document.body.append(f);f.submit();f.remove();
-  if(w)for(const ms of [1800,2800,4000])setTimeout(()=>{try{w.close()}catch(e){}},ms);
-  schrijf('aan','show-1');for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'));
+  if(!w){klaar();return}
+  // iPhone vraagt eerst of het formulier weg mag. Pas als het venster bij het kastje is (dan mogen we er niet
+  // meer in kijken) is de lijst verstuurd; dan sluiten we het.
+  zeg('Tik op Verzend');const t0=Date.now(),k=setInterval(()=>{
+    stilTot=Date.now()+5000;let weg=false;try{if(w.closed)weg=null;else void w.location.href}catch(e){weg=true}
+    if(weg){clearInterval(k);schrijf('showop',bij?merk:'');klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
+    else if(weg===null||Date.now()-t0>90000){clearInterval(k);zeg('Slideshow niet verstuurd');try{w.close()}catch(e){}}},300);
 }
 $('start').onclick=()=>{$('show').close();if(!tel)return showLed();showPlek=0;showStap()};
 $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('inst'))$('inst').close()};
