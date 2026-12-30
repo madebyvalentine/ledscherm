@@ -98,17 +98,6 @@
   "tel": "t/ogen-4.mp4?v=b0401403"
  },
  {
-  "id": "led-duim-omhoog",
-  "naam": "Duim omhoog",
-  "klaar": true,
-  "doos": "520977c6ce281c3dde3c8ac52f90c9f4-96017-6000",
-  "dooft": true,
-  "map": "werk",
-  "beeld": "p/duim-omhoog.webp?v=170e5b7b",
-  "film": "v/duim-omhoog.mp4?v=520977c6",
-  "tel": "t/duim-omhoog.mp4?v=8e61eb19"
- },
- {
   "id": "led-familiefoto",
   "naam": "Familiefoto",
   "klaar": true,

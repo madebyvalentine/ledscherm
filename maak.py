@@ -1,5 +1,5 @@
 import json,os,hashlib
-N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","duim-omhoog":"Duim omhoog","familiefoto":"Familiefoto","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
+N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
 # Beelden die nog niet op het kastje staan. De app speelt ze dan alleen op de telefoon.
 NOG_NIET=set()
 # Vast nummer (id) op het kastje per beeld. Vervang je een filmpje, geef het nieuwe bestand dan hier het id
