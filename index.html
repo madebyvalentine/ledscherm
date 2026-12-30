@@ -299,7 +299,7 @@ async function showStap(){
   const i=l[showPlek++%l.length],soort=KOMT[i.id],oud=[...$('lagen').children],B=BEWEEG[soort||'rechts']||[0],begin=soort?BEGIN[i.id]||3.15:0;
   $('groot').hidden=false;document.body.classList.add('vol');if(!wakker)wakkerHouden();
   const L=await Promise.all(B.map(()=>laagje(i,begin)));if(beurt!==showBeurt)return;
-  if(soort==='puzzel'){const [d,v]=L[0];v.play().catch(()=>{});puzzel(v,beurt,()=>{d.style.visibility=''})}
+  if(soort==='puzzel'){const [d,v]=L[0];puzzel(v,beurt,()=>{d.style.visibility='';v.play().catch(()=>{})})}
   else L.forEach(([d,v],n)=>{d.style.visibility='';if(n===0||soort!=='zijkanten')v.play().catch(()=>{});
     if(oud.length||soort)d.animate(B[n],{duration:2000,easing:'ease-in-out',fill:'both'})});
   if(soort==='zijkanten')L[0][1].pause();
