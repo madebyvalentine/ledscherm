@@ -280,7 +280,7 @@
  {
   "id": "led-familiefoto-3",
   "naam": "Familiefoto 3",
-  "klaar": false,
+  "klaar": true,
   "doos": "cfaaf976eba237d7c01a17a206b78848-893400-14000",
   "romp": "1d8dea7041308e6c073596b8b7d44586-544669-14000",
   "van": {
