@@ -56,10 +56,10 @@ body.vol{overflow:hidden}
 #tand{width:56px;border-radius:14px;background:#212126;color:#c4c1b8;display:grid;place-items:center;padding:0}
 #tand svg{width:27px;height:27px}
 #fr{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 6px;font-size:17px}#fr output{font-size:30px;font-weight:700;color:#ffb020}
-#schuif{-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;background:none;touch-action:none}
-#schuif::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffb020 var(--p,100%),#3a3a41 var(--p,100%))}
-#schuif::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-#schuif:focus-visible{outline:2px solid #ffb020;outline-offset:2px;border-radius:12px}
+:is(#schuif,#sec){-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;background:none;touch-action:none}
+:is(#schuif,#sec)::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffb020 var(--p,100%),#3a3a41 var(--p,100%))}
+:is(#schuif,#sec)::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+:is(#schuif,#sec):focus-visible{outline:2px solid #ffb020;outline-offset:2px;border-radius:12px}
 #fe{display:flex;justify-content:space-between;color:#a9a69d;font-size:14px;margin-bottom:18px}
 #inst button{display:block;width:100%;margin-top:8px}#zet{background:#ffb020;color:#17130a}#inst #zet.al{background:#2b2b31;color:#a9a69d}
 .tel #licht{display:none}#inst #licht{display:block}.tel #inst #licht{display:none}#inst #fr,#inst #fe{display:flex}
@@ -86,16 +86,15 @@ body.vol{overflow:hidden}
 #show .vak b{position:absolute;top:6px;left:6px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:#ffb020;color:#17130a;font-size:18px;display:grid;place-items:center}
 #show .vak b:empty{display:none}
 #show .voet{display:block;padding:12px 18px 18px;border-top:1px solid #38383f;background:#212126}
-#show .tijd{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:6px;margin-bottom:10px;font-size:14px}
-#show .tijd button{min-height:44px;font-size:15px;padding:0}#show .tijd button[aria-pressed=true]{background:#ffb020;color:#17130a}
-.tel .tijdled,body:not(.tel) #show .tijd{display:none}#show .tijdled{margin:0 0 10px;font-size:14px}
+#show .tijd{display:block;margin:0 0 12px}#show .tijd>div{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}#show .tijd output{font-weight:700;font-size:20px;color:#ffb020}
+.tel .tijdled{display:none}#show .tijdled{margin:0 0 10px;font-size:14px}
 #show .knop{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start,#sdicht{grid-column:1/-1}#start{background:#ffb020;color:#17130a}#start:disabled{background:#2b2b31;color:#8d8a82}
 </style></head><body>
 <div id="balk"><div id="kop"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div><button id="tand" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.34 4.79L10.58 1.90L13.42 1.90L13.66 4.79L15.92 5.72L18.14 3.85L20.15 5.86L18.28 8.08L19.21 10.34L22.10 10.58L22.10 13.42L19.21 13.66L18.28 15.92L20.15 18.14L18.14 20.15L15.92 18.28L13.66 19.21L13.42 22.10L10.58 22.10L10.34 19.21L8.08 18.28L5.86 20.15L3.85 18.14L5.72 15.92L4.79 13.66L1.90 13.42L1.90 10.58L4.79 10.34L5.72 8.08L3.85 5.86L5.86 3.85L8.08 5.72ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8Z"/></svg></button></div><button id="mapkop" hidden aria-haspopup="dialog"><span>Map</span><b id="kopnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button><div id="mappen" role="group" aria-label="Map"><button data-map="werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg><span class="mn">Auto</span><small></small></button><button data-map="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg><span class="mn">Privé</span><small></small></button></div></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="lagen"></div></div></div>
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="naarmap">Mappen</button><button id="klaar">Sluiten</button></dialog>
-<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd"><div><label for="sec">Hoe lang per foto</label><output id="secw" for="sec"></output></div><input id="sec" type="range" min="5" max="60" step="5"></div><p class="tijdled">Filmpjes spelen altijd helemaal af. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="mapmenu" aria-labelledby="mt"><h2 id="mt"></h2><p id="mu"></p><div id="mrij"></div><div class="mvoet"><button id="mnieuw">Nieuwe map</button><button id="mdicht">Terug</button></div></dialog>
 <dialog id="naamvak" aria-labelledby="nt"><form id="nf"><h2 id="nt"></h2><input id="nin" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" aria-labelledby="nt" aria-describedby="nfout"><p id="nfout" role="alert"></p><div><button type="button" id="ndicht">Terug</button><button id="nop">Opslaan</button></div><button type="button" id="nweg">Map verwijderen</button></form></dialog>
 <dialog id="mapweg" aria-labelledby="wt"><h2 id="wt"></h2><p id="wu"></p><div><button id="wnee">Nee</button><button id="wja">Ja</button></div></dialog>
@@ -240,11 +239,12 @@ const showSec=()=>lees('showsec',10), zichtbaar=()=>{const weg=new Set(lees('weg
 // Uit welke map: de slideshow speelt alleen wat in de gekozen map staat. Keuzes in de andere map blijven bewaard.
 const uitMap=()=>{const m=lees('showmap','alles');return MAPNAAM[m]?m:'alles'}, inMap=i=>uitMap()==='alles'||mapVan(i)===uitMap();
 const gekozen=()=>reeks.filter(id=>{const i=items.find(x=>x.id===id);return i&&inMap(i)});
+function secToon(){const n=showSec();$('sec').value=n;$('sec').style.setProperty('--p',(n-5)/55*100+'%');$('secw').textContent=n+' seconden'}
 function showToon(){
   const mag=new Set(zichtbaar().map(i=>i.id));if(tel)reeks=reeks.filter(id=>mag.has(id));
   const g=gekozen();
   for(const b of document.querySelectorAll('#srij button')){const n=g.indexOf(b.dataset.id);b.setAttribute('aria-pressed',n>=0);b.querySelector('b').textContent=n<0?'':n+1}
-  for(const b of document.querySelectorAll('.tijd button'))b.setAttribute('aria-pressed',+b.dataset.sec===showSec());
+  secToon();
   $('mapnaam').textContent=MAPNAAM[uitMap()]||'Alle mappen';
   $('sp').textContent=g.length?g.length+(g.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
   $('start').disabled=!g.length;$('start').textContent=tel?'Start op je telefoon':'Start op het ledscherm'}
@@ -260,7 +260,7 @@ let behoud=false;
 $('naarshow').onclick=()=>{if(!items)return;if(!behoud){reeks=[];schrijf('show',reeks)}behoud=false;$('inst').close();showLijst();$('show').showModal();$('srij').scrollTop=0;$('sdicht').focus()};
 $('mapknop').onclick=()=>{const z=zichtbaar();mapMenu({titel:'Kies een map',alles:true,nu:uitMap(),tel:m=>m==='alles'?z.length:z.filter(i=>mapVan(i)===m).length,kies:m=>{schrijf('showmap',m);$('mapmenu').close();showLijst()}})};
 $('vol').onclick=()=>{for(const b of document.querySelectorAll('#srij button'))if(!reeks.includes(b.dataset.id))reeks.push(b.dataset.id);schrijf('show',reeks);showToon()};
-for(const b of document.querySelectorAll('.tijd button'))b.onclick=()=>{schrijf('showsec',+b.dataset.sec);showToon()};
+$('sec').oninput=()=>{schrijf('showsec',+$('sec').value);secToon()};
 $('leeg').onclick=()=>{const g=gekozen();reeks=reeks.filter(id=>!g.includes(id));schrijf('show',reeks);showToon()};
 $('sdicht').onclick=()=>$('show').close();$('show').onclick=e=>{if(e.target===$('show'))$('show').close()};
 // Op de telefoon: het nieuwe beeld komt over het vorige heen, het vorige gaat pas weg als het bedekt is.
@@ -313,7 +313,10 @@ function showLed(){
   const mag=zichtbaar(), l=gekozen().map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
   // Elke andere lijst krijgt een eigen plek op het kastje, met een eigen naam: twee items met dezelfde naam bewaart het kastje niet. Een lijst die er al staat, hoeft niet nog eens verstuurd.
   // Tussen elke twee beelden komt een overgang: het vorige blijft staan tot het nieuwe er helemaal overheen is.
-  const F=[];l.forEach((i,n)=>{const v=l[(n+l.length-1)%l.length];if(l.length>1){if(i.van&&i.van[v.id])F.push(i.van[v.id]);F.push(i.romp||i.doos)}else F.push(i.doos)});
+  // Een foto staat er zo lang als de schuifknop zegt (duur). Een filmpje speelt helemaal af, en vaker als de tijd langer is.
+  const F=[],N=showSec();l.forEach((i,n)=>{const v=l[(n+l.length-1)%l.length];if(l.length<2){F.push(i.doos);return}
+    const o=N%10&&i.van5&&i.van5[v.id]||i.van&&i.van[v.id];if(o)F.push(o);
+    if(i.duur)F.push(i.duur[N]||i.romp);else for(let x=Math.max(1,Math.round(N*1000/i.doos.split('-')[2]));x>0;x--)F.push(i.doos)});
   const merk=F.join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
   const nr='show-'+kort.toString(36), op=[...lees('shows3',[]),'show-rryll1','show-138orcr','show-uwgopi'];  // die drie zijn vanaf de pc gezet
   const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};

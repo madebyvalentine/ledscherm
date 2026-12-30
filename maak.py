@@ -25,8 +25,10 @@ def kenmerk(f):
 def slide(k):
     # Slideshow op het ledscherm: b/ = zonder openen en doven, van = per vorig beeld de overgang (gemaakt met over.py).
     ident=lambda x:VAST.get(x,"led-"+x)
-    van={ident(a):kenmerk(f"o/{a}~{k}.mp4") for a in N if os.path.exists(f"o/{a}~{k}.mp4")}
-    return {**({"romp":kenmerk(f"b/{k}.mp4")} if os.path.exists(f"b/{k}.mp4") else {}),**({"van":van} if van else {})}
+    van=lambda d:{ident(a):kenmerk(f"{d}/{a}~{k}.mp4") for a in N if os.path.exists(f"{d}/{a}~{k}.mp4")}
+    # duur: per aantal seconden een film van de foto (foto_tijd.py). van5: overgang vanaf een foto met lopende tekst na 5, 15, 25 s.
+    duur={n:kenmerk(f"b/{k}-{n}.mp4") for n in range(5,65,5) if os.path.exists(f"b/{k}-{n}.mp4")}
+    return {**({"romp":duur[10],"duur":duur} if duur else {}),"van":van("o"),"van5":van("o5")}
 def doos(k):
     if k in DOOS_ELDERS:return DOOS_ELDERS[k]
     import subprocess
@@ -39,4 +41,4 @@ json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"doos":
 # Uit-films (u/, gemaakt met uit.py): Scherm uit speelt die van het beeld dat aanstaat, zodat het zacht dooft.
 json.dump([{"id":"uit-"+VAST.get(k,"led-"+k)[4:],"naam":"Uit "+v,"film":f"u/{k}.mp4?v={h(f'u/{k}.mp4')}"} for k,v in N.items() if os.path.exists(f'u/{k}.mp4')],open("uit.json","w"),ensure_ascii=False,indent=1)
 # Alle films die alleen in de slideshow voorkomen; overzetten.js zet ze op het kastje.
-json.dump([[f,kenmerk(f)] for d in ("b","o") for f in sorted(d+"/"+x for x in os.listdir(d))],open("over.json","w"),indent=0)
+json.dump([[f,kenmerk(f)] for d in ("b","o","o5") for f in sorted(d+"/"+x for x in os.listdir(d))],open("over.json","w"),indent=0)
