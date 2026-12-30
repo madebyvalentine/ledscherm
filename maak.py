@@ -13,6 +13,15 @@ TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJX
 MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive"}
 # Kenmerk van de film op het kastje: md5 van de eerste MB, grootte, lengte in ms. Nodig voor de slideshow.
 DOOS_ELDERS={"reclamebord-werk":"e7bf41acdb1a5e76cdd069bc557e2f3f-336980-15000"}
+def kenmerk(f):
+    import subprocess
+    b=open(f,'rb').read();d=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True,check=True).stdout
+    return f"{hashlib.md5(b[:1048576]).hexdigest()}-{len(b)}-{round(float(d)*1000)}"
+def slide(k):
+    # Slideshow op het ledscherm: b/ = zonder openen en doven, van = per vorig beeld de overgang (gemaakt met over.py).
+    ident=lambda x:VAST.get(x,"led-"+x)
+    van={ident(a):kenmerk(f"o/{a}~{k}.mp4") for a in N if os.path.exists(f"o/{a}~{k}.mp4")}
+    return {**({"romp":kenmerk(f"b/{k}.mp4")} if os.path.exists(f"b/{k}.mp4") else {}),**({"van":van} if van else {})}
 def doos(k):
     if k in DOOS_ELDERS:return DOOS_ELDERS[k]
     import subprocess
@@ -21,6 +30,8 @@ def doos(k):
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 # ZONDER_UIT: beelden waarvan de uit-film nog niet op het kastje staat. Scherm uit gaat daar meteen op zwart.
 ZONDER_UIT=set()
-json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"doos":doos(k),**({"dooft":True} if os.path.exists(f"u/{k}.mp4") and k not in ZONDER_UIT else {}),"map":MAP.get(k,"werk"),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
+json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"doos":doos(k),**slide(k),**({"dooft":True} if os.path.exists(f"u/{k}.mp4") and k not in ZONDER_UIT else {}),"map":MAP.get(k,"werk"),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
 # Uit-films (u/, gemaakt met uit.py): Scherm uit speelt die van het beeld dat aanstaat, zodat het zacht dooft.
 json.dump([{"id":"uit-"+VAST.get(k,"led-"+k)[4:],"naam":"Uit "+v,"film":f"u/{k}.mp4?v={h(f'u/{k}.mp4')}"} for k,v in N.items() if os.path.exists(f'u/{k}.mp4')],open("uit.json","w"),ensure_ascii=False,indent=1)
+# Alle films die alleen in de slideshow voorkomen; overzetten.js zet ze op het kastje.
+json.dump([[f,kenmerk(f)] for d in ("b","o") for f in sorted(d+"/"+x for x in os.listdir(d))],open("over.json","w"),indent=0)
