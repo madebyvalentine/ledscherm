@@ -1,7 +1,7 @@
 import json,os,hashlib
-N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","familiefoto-2":"Familiefoto 2","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
+N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","familiefoto-2":"Familiefoto 2","familiefoto-3":"Familiefoto 3","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
 # Beelden die nog niet op het kastje staan. De app speelt ze dan alleen op de telefoon.
-NOG_NIET=set()
+NOG_NIET={"familiefoto-3"}
 # Vast nummer (id) op het kastje per beeld. Vervang je een filmpje, geef het nieuwe bestand dan hier het id
 # van het oude. Dan blijft een telefoon met een oude lijst werken en geeft hij geen code 406.
 VAST={"reclamebord-3":"led-reclamebord","boze-ogen-angry-2":"led-boze-ogen-angry","lachende-mond-9":"led-lachende-mond-6","boze-ogen-opletten-5":"led-boze-ogen-opletten-3","boze-ogen-4":"led-boze-ogen-3","vriendelijke-ogen-thanks-4":"led-vriendelijke-ogen-thanks-3","ogen-4":"led-ogen-3"}
@@ -10,9 +10,12 @@ ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5
 # Scherpe versie voor 'Alleen telefoon' (1032x516). Staat in t/, of op een ander adres.
 TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/e557032f-5006-4edf-ab57-2f7d265bbe76.mp4"}
 # Map in de app: werk, prive of beide. Wat hier niet staat is werk. Hij kan ze in de app zelf verplaatsen.
-MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive","familiefoto-2":"prive"}
+MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive","familiefoto-2":"prive","familiefoto-3":"prive"}
 # Gewenste map op naam, voor mappen die hij zelf op de telefoon heeft gemaakt.
-MAPNAAM={"familiefoto-2":"Familie Buiten"}
+MAPNAAM={"familiefoto-2":"Familie Buiten","familiefoto-3":"Familie Buiten"}
+# Lichtkrant: na de film v/ speelt het kastje l/ zo vaak achter elkaar (keer), zodat alleen de tekst ronddraait en de foto
+# niet steeds opnieuw opkomt. Op de telefoon springt de film aan het eind terug naar deze seconde.
+LUS={"familiefoto-2":(250,14),"familiefoto-3":(250,14)}
 # Kenmerk van de film op het kastje: md5 van de eerste MB, grootte, lengte in ms. Nodig voor de slideshow.
 DOOS_ELDERS={"reclamebord-werk":"e7bf41acdb1a5e76cdd069bc557e2f3f-336980-15000"}
 def kenmerk(f):
@@ -32,7 +35,7 @@ def doos(k):
 h=lambda p:hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 # ZONDER_UIT: beelden waarvan de uit-film nog niet op het kastje staat. Scherm uit gaat daar meteen op zwart.
 ZONDER_UIT=set()
-json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"doos":doos(k),**slide(k),**({"dooft":True} if os.path.exists(f"u/{k}.mp4") and k not in ZONDER_UIT else {}),"map":MAP.get(k,"werk"),**({"mapnaam":MAPNAAM[k]} if k in MAPNAAM else {}),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
+json.dump([{"id":VAST.get(k,"led-"+k),"naam":v,"klaar":k not in NOG_NIET,"doos":doos(k),**slide(k),**({"dooft":True} if os.path.exists(f"u/{k}.mp4") and k not in ZONDER_UIT else {}),"map":MAP.get(k,"werk"),**({"lus":{"film":f"l/{k}.mp4?v="+h(f"l/{k}.mp4"),"keer":LUS[k][0]},"terug":LUS[k][1]} if k in LUS else {}),**({"mapnaam":MAPNAAM[k]} if k in MAPNAAM else {}),"beeld":f"p/{k}.webp?v={h(f'p/{k}.webp')}","film":ELDERS.get(k) or f"v/{k}.mp4?v={h(f'v/{k}.mp4')}","tel":TEL_ELDERS.get(k) or f"t/{k}.mp4?v={h(f't/{k}.mp4')}"} for k,v in N.items()],open("items.json","w"),ensure_ascii=False,indent=1)
 # Uit-films (u/, gemaakt met uit.py): Scherm uit speelt die van het beeld dat aanstaat, zodat het zacht dooft.
 json.dump([{"id":"uit-"+VAST.get(k,"led-"+k)[4:],"naam":"Uit "+v,"film":f"u/{k}.mp4?v={h(f'u/{k}.mp4')}"} for k,v in N.items() if os.path.exists(f'u/{k}.mp4')],open("uit.json","w"),ensure_ascii=False,indent=1)
 # Alle films die alleen in de slideshow voorkomen; overzetten.js zet ze op het kastje.

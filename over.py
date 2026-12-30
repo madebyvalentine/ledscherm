@@ -5,7 +5,7 @@ import subprocess,json,os,sys
 import cv2,numpy as np
 from puzzel import Puzzel
 W,H,N=344,172,60
-FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,9.4),"familiefoto-2":("puzzel",6.1,20.1)}
+FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,9.4),"familiefoto-2":("puzzel",6.1,20.1),"familiefoto-3":("cirkel",3.5,17.5)}
 ALS={"reclamebord-werk":"reclamebord-3"}   # film staat elders; eerste en laatste beeld zijn gelijk
 os.makedirs('o',exist_ok=True);os.makedirs('b',exist_ok=True)
 def enc(uit,crf):return subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 512x512 -r 30 -i - -an -c:v libx264 -profile:v baseline -pix_fmt yuv420p -preset slow -crf {crf} -movflags +faststart {uit}'.split(),stdin=subprocess.PIPE)
@@ -25,6 +25,8 @@ def stap(a,b,soort,u):
     a,b=a.astype(np.float32),b.astype(np.float32)
     if soort=='hoeken':
         r=2.06-2.16*u;m=np.clip((D-r)/.05,0,1)[...,None];return a*(1-m)+b*m
+    if soort=='cirkel':
+        m=np.clip((u*200-np.hypot(X-(W-1)/2,Y-(H-1)/2))/3,0,1)[...,None];return a*(1-m)+b*m
     if soort=='puzzel':
         t=u;q=Puzzel(b);n=1-np.clip((t-.93)/.07,0,1);return q.beeld(a,t*2,1.86,.6,n)
     if soort=='zijkanten':

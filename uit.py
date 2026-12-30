@@ -2,7 +2,7 @@
 import subprocess,sys,json,os
 import numpy as np
 BRON={"reclamebord-werk":("reclamebord-3",11)}                       # laatste scene is gelijk
-SS={"reclamebord-3":11,"familiefoto":5,"familiefoto-2":7,"foto-kerstboom":7,"foto-kerst-thuis":7,"duim-voorkant":2}
+SS={"reclamebord-3":11,"familiefoto":5,"familiefoto-2":7,"familiefoto-3":7,"foto-kerstboom":7,"foto-kerst-thuis":7,"duim-voorkant":2}
 W,H=344,172
 def maak(k):
     b,ss=BRON.get(k,(k,SS.get(k,0)))

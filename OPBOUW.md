@@ -10,7 +10,7 @@ De manier geldt op drie plekken: de film (v/, t/, p/), de overgang op het ledsch
 | Van boven naar beneden | foto-kerst-thuis |
 | Van links en rechts naar het midden | familiefoto |
 | Puzzelstukjes | familiefoto-2 |
-| Cirkel die vanuit het midden opengaat | vrij |
+| Cirkel die vanuit het midden opengaat | familiefoto-3 |
 | Jaloezie: stroken die een voor een omklappen | vrij |
 | Dambord: vakjes die om en om verschijnen | vrij |
 | Verfroller die de foto erop rolt | vrij |

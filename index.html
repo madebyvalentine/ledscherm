@@ -165,7 +165,7 @@ function waar(t){tel=t;document.body.classList.toggle('tel',t);for(const b of do
 for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();hand=true;waar(b.className==='optel');zeg(meld)};
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
-  const v=$('gv');$('gi').src=i.beeld;v.classList.remove('loopt');v.src=films[i.tel]||i.tel;v.muted=true;
+  const v=$('gv');$('gi').src=i.beeld;v.classList.remove('loopt');v.src=films[i.tel]||i.tel;v.muted=true;v.loop=!i.terug;v.onended=()=>{if(i.terug){v.currentTime=i.terug;v.play().catch(()=>{})}};
   $('groot').hidden=false;document.body.classList.add('vol');sinds=Date.now();v.play().catch(()=>{});if(!wakker)wakkerHouden();
 }
 function klein(){const v=$('gv');clearTimeout(showKlok);showBeurt++;for(const x of $('lagen').querySelectorAll('video')){x.pause();x.removeAttribute('src');x.load()}$('lagen').textContent='';$('groot').hidden=true;document.body.classList.remove('vol');sinds=Date.now();v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
@@ -265,8 +265,8 @@ $('leeg').onclick=()=>{const g=gekozen();reeks=reeks.filter(id=>!g.includes(id))
 $('sdicht').onclick=()=>$('show').close();$('show').onclick=e=>{if(e.target===$('show'))$('show').close()};
 // Op de telefoon: het nieuwe beeld komt over het vorige heen, het vorige gaat pas weg als het bedekt is.
 // De foto's beginnen op 3,15 s: dan is de foto in de film net open. Voor het doven blijven ze stilstaan.
-const KOMT={'led-foto-kerstboom':'hoeken','led-foto-kerst-thuis':'boven','led-familiefoto':'zijkanten','led-familiefoto-2':'puzzel'};
-const BEGIN={'led-familiefoto-2':6.1};
+const KOMT={'led-foto-kerstboom':'hoeken','led-foto-kerst-thuis':'boven','led-familiefoto':'zijkanten','led-familiefoto-2':'puzzel','led-familiefoto-3':'cirkel'};
+const BEGIN={'led-familiefoto-2':6.1,'led-familiefoto-3':3.5};
 // Puzzel: zelfde stukjes als puzzel.py, getekend uit het stilstaande beeld van de film.
 const PVER='+-++-+-|-+--+-+|+-+-++-|-++-+-+'.split('|'),PHOR='+-+-++-+|-++-+--+|+--+-+-+'.split('|'),PVOLG=[0,31,7,24,3,28,16,15,4,27,8,23,1,30,6,25,2,29,5,26,9,22,17,14,10,21,18,13,20,11,12,19];
 function stukje(k){const r=k>>3,c=k&7,p=new Path2D(),w=129,h=129,x=c*w,y=r*h,t=(m,i,j)=>m[i][j]==='+'?1:-1;p.moveTo(x,y);
@@ -286,6 +286,7 @@ function puzzel(v,beurt,klaar){const d=document.createElement('div'),c=document.
 const RUIT=(a,b)=>`polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 50% ${-a}%, ${b}% 50%, 50% ${b}%, ${-a}% 50%, 50% ${-a}%)`;
 const BEWEEG={
   hoeken:[[{clipPath:RUIT(50,150)},{clipPath:RUIT(-50,50)}]],
+  cirkel:[[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(72% at 50% 50%)'}]],
   boven:[[{transform:'translateY(-100%)'},{transform:'none'}]],
   rechts:[[{transform:'translateX(100%)'},{transform:'none'}]],
   zijkanten:[[{clipPath:'inset(0 50% 0 0)',transform:'translateX(-50%)'},{clipPath:'inset(0 50% 0 0)',transform:'none'}],[{clipPath:'inset(0 0 0 50%)',transform:'translateX(50%)'},{clipPath:'inset(0 0 0 50%)',transform:'none'}]]};
