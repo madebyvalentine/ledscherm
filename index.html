@@ -66,6 +66,7 @@ body.vol{overflow:hidden}
 #naarshow{background:#ffb020!important;color:#17130a}#inst #licht{margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #38383f}
 #show{width:min(94vw,440px);max-height:92dvh;padding:0;overflow:hidden}#show[open]{display:flex;flex-direction:column}
 #show .top{display:block;padding:20px 18px 12px}#show .top p{margin:0;font-size:15px}
+#show .mapkeus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}#show .mapkeus button{min-height:46px;padding:0;font-size:16px;background:#17171a;border:2px solid #38383f;color:#c4c1b8}#show .mapkeus button[aria-pressed=true]{border-color:#ffb020;color:#fff}
 #show .rij{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px;flex:1;min-height:0}
 #show h3{margin:10px 0 8px;font-size:15px;font-weight:600;color:#ffc65c}
 #show .vak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -78,13 +79,13 @@ body.vol{overflow:hidden}
 #show .tijd{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:6px;margin-bottom:10px;font-size:14px}
 #show .tijd button{min-height:44px;font-size:15px;padding:0}#show .tijd button[aria-pressed=true]{background:#ffb020;color:#17130a}
 .tel .tijdled,body:not(.tel) #show .tijd{display:none}#show .tijdled{margin:0 0 10px;font-size:14px}
-#show .knop{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start{grid-column:1/-1;background:#ffb020;color:#17130a}#start:disabled{background:#2b2b31;color:#8d8a82}
+#show .knop{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start,#sdicht{grid-column:1/-1}#start{background:#ffb020;color:#17130a}#start:disabled{background:#2b2b31;color:#8d8a82}
 </style></head><body>
 <div id="balk"><div id="kop"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div><button id="tand" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.34 4.79L10.58 1.90L13.42 1.90L13.66 4.79L15.92 5.72L18.14 3.85L20.15 5.86L18.28 8.08L19.21 10.34L22.10 10.58L22.10 13.42L19.21 13.66L18.28 15.92L20.15 18.14L18.14 20.15L15.92 18.28L13.66 19.21L13.42 22.10L10.58 22.10L10.34 19.21L8.08 18.28L5.86 20.15L3.85 18.14L5.72 15.92L4.79 13.66L1.90 13.42L1.90 10.58L4.79 10.34L5.72 8.08L3.85 5.86L5.86 3.85L8.08 5.72ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8Z"/></svg></button></div><div id="mappen" role="group" aria-label="Map"><button data-map="werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Auto <small></small></button><button data-map="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Privé <small></small></button></div></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="lagen"></div></div></div>
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="klaar">Sluiten</button></dialog>
-<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><div class="mapkeus" role="group" aria-label="Uit welke map"><button data-uit="alles">Alles</button><button data-uit="werk">Auto</button><button data-uit="prive">Privé</button></div></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -184,21 +185,29 @@ $('tand').onclick=()=>{felUit=lees('fel',100);$('schuif').value=felUit;felToon()
 // ledscherm krijgt het kastje een lijst en speelt die steeds opnieuw af.
 let reeks=lees('show',[]), showKlok=0, showPlek=0, showBeurt=0;
 const showSec=()=>lees('showsec',10), zichtbaar=()=>{const weg=new Set(lees('weg',[]));return items.filter(i=>i.id!=='led-scherm-uit'&&!weg.has(i.id)&&(tel||i.klaar!==false&&i.doos))};
+// Uit welke map: de slideshow speelt alleen wat in de gekozen map staat. Keuzes in de andere map blijven bewaard.
+const uitMap=()=>lees('showmap','alles'), inMap=i=>uitMap()==='alles'||mapVan(i)===uitMap();
+const gekozen=()=>reeks.filter(id=>{const i=items.find(x=>x.id===id);return i&&inMap(i)});
 function showToon(){
   const mag=new Set(zichtbaar().map(i=>i.id));if(tel)reeks=reeks.filter(id=>mag.has(id));
-  for(const b of document.querySelectorAll('#srij button')){const n=reeks.indexOf(b.dataset.id);b.setAttribute('aria-pressed',n>=0);b.querySelector('b').textContent=n<0?'':n+1}
+  const g=gekozen();
+  for(const b of document.querySelectorAll('#srij button')){const n=g.indexOf(b.dataset.id);b.setAttribute('aria-pressed',n>=0);b.querySelector('b').textContent=n<0?'':n+1}
   for(const b of document.querySelectorAll('.tijd button'))b.setAttribute('aria-pressed',+b.dataset.sec===showSec());
-  $('sp').textContent=reeks.length?reeks.length+(reeks.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
-  $('start').disabled=!reeks.length;$('start').textContent=tel?'Start op je telefoon':'Start op het ledscherm'}
-$('naarshow').onclick=()=>{if(!items)return;$('inst').close();const v=$('srij');v.textContent='';
-  for(const m of ['werk','prive']){const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
+  for(const b of document.querySelectorAll('.mapkeus button'))b.setAttribute('aria-pressed',b.dataset.uit===uitMap());
+  $('sp').textContent=g.length?g.length+(g.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
+  $('start').disabled=!g.length;$('start').textContent=tel?'Start op je telefoon':'Start op het ledscherm'}
+function showLijst(){const v=$('srij');v.textContent='';
+  for(const m of ['werk','prive']){if(uitMap()!=='alles'&&uitMap()!==m)continue;const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
     const h=document.createElement('h3'),d=document.createElement('div');h.textContent=MAPNAAM[m];d.className='vak';
     for(const i of l){const b=document.createElement('button'),im=document.createElement('img'),t=document.createElement('span'),n=document.createElement('b');b.dataset.id=i.id;im.src=i.beeld;im.alt='';t.textContent=i.naam;b.append(im,n,t);
       b.onclick=()=>{reeks=reeks.includes(i.id)?reeks.filter(x=>x!==i.id):[...reeks,i.id];schrijf('show',reeks);showToon()};d.append(b)}
     v.append(h,d)}
-  showToon();$('show').showModal();v.scrollTop=0;$('sdicht').focus()};
+  showToon();v.scrollTop=0}
+$('naarshow').onclick=()=>{if(!items)return;$('inst').close();showLijst();$('show').showModal();$('srij').scrollTop=0;$('sdicht').focus()};
+for(const b of document.querySelectorAll('.mapkeus button'))b.onclick=()=>{schrijf('showmap',b.dataset.uit);showLijst()};
+$('vol').onclick=()=>{for(const b of document.querySelectorAll('#srij button'))if(!reeks.includes(b.dataset.id))reeks.push(b.dataset.id);schrijf('show',reeks);showToon()};
 for(const b of document.querySelectorAll('.tijd button'))b.onclick=()=>{schrijf('showsec',+b.dataset.sec);showToon()};
-$('leeg').onclick=()=>{reeks=[];schrijf('show',reeks);showToon()};
+$('leeg').onclick=()=>{const g=gekozen();reeks=reeks.filter(id=>!g.includes(id));schrijf('show',reeks);showToon()};
 $('sdicht').onclick=()=>$('show').close();$('show').onclick=e=>{if(e.target===$('show'))$('show').close()};
 // Op de telefoon: het nieuwe beeld komt over het vorige heen, het vorige gaat pas weg als het bedekt is.
 // De foto's beginnen op 3,15 s: dan is de foto in de film net open. Voor het doven blijven ze stilstaan.
@@ -215,7 +224,7 @@ function laagje(i,begin){const d=document.createElement('div'),v=document.create
   return new Promise(k=>{let af=false;const ok=()=>{if(!af){af=true;k([d,v])}};setTimeout(ok,3000);
     v.onloadeddata=()=>{if(!begin)return ok();v.onseeked=ok;v.currentTime=begin};v.load()})}
 async function showStap(){
-  const beurt=showBeurt,l=reeks.map(id=>items.find(i=>i.id===id)).filter(Boolean);if(!l.length)return klein();
+  const beurt=showBeurt,l=gekozen().map(id=>items.find(i=>i.id===id));if(!l.length)return klein();
   const i=l[showPlek++%l.length],soort=KOMT[i.id],oud=[...$('lagen').children],B=BEWEEG[soort||'rechts'],begin=soort?3.15:0;
   $('groot').hidden=false;document.body.classList.add('vol');if(!wakker)wakkerHouden();
   const L=await Promise.all(B.map(()=>laagje(i,begin)));if(beurt!==showBeurt)return;
@@ -228,7 +237,7 @@ async function showStap(){
 // Een formulier mag wel naar het kastje, een gewone aanroep niet. De lijst gaat mee als tekst, met de = van het formulier erin verstopt.
 function showLed(){
   stilTot=Date.now()+9000;if(stop)stop.abort();
-  const mag=zichtbaar(), l=reeks.map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
+  const mag=zichtbaar(), l=gekozen().map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
   // Elke andere lijst krijgt een eigen plek op het kastje, met een eigen naam: twee items met dezelfde naam bewaart het kastje niet. Een lijst die er al staat, hoeft niet nog eens verstuurd.
   // Tussen elke twee beelden komt een overgang: het vorige blijft staan tot het nieuwe er helemaal overheen is.
   const F=[];l.forEach((i,n)=>{const v=l[(n+l.length-1)%l.length];if(l.length>1){if(i.van&&i.van[v.id])F.push(i.van[v.id]);F.push(i.romp||i.doos)}else F.push(i.doos)});
