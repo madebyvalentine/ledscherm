@@ -146,13 +146,17 @@ async function kijk(){if(document.hidden||bezig||Date.now()<stilTot)return;bezig
 function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!document.querySelector('dialog[open]'))waar(!bij);zeg(meld)}
 function terug(){if(document.hidden){wegSinds=Date.now();return}
   if(wegSinds&&Date.now()-wegSinds>60000){hand=false;bij=null;mis=0}kijk()}
-function stuur(pad){
-  stilTot=Date.now()+8000;if(stop)stop.abort();
-  const url=BOX+pad;
-  if(stil){new Image().src=url+'&t='+Date.now();return}
+// 'kastweg': beelden uit een verwijderde map die nog van het kastje af moeten. Ze gaan mee in hetzelfde venster, na de opdracht zelf.
+function stuur(pad,max=4){
+  const rij=bij?lees('kastweg',[]).slice(0,max):[], urls=[...(pad?[pad]:[]),...rij.map(id=>'program/delete?'+q({id}))].map(p=>BOX+p);if(!urls.length)return;
+  if(rij.length)schrijf('kastweg',lees('kastweg',[]).filter(id=>!rij.includes(id)));
+  stilTot=Date.now()+8000+urls.length*700;if(stop)stop.abort();
+  const url=urls[0], na=(urls.length-1)*700;
+  if(stil){for(const u of urls)new Image().src=u+'&t='+Date.now();return}
   // Lukt het niet op de achtergrond: open het antwoord en sluit het meteen weer.
   const w=window.open(url,'ledscherm');
-  if(w)for(const ms of [900,1600,2600])setTimeout(()=>{try{w.close()}catch(e){}},ms);
+  if(w){urls.slice(1).forEach((u,n)=>setTimeout(()=>{try{w.location.href=u}catch(e){}},(n+1)*700));
+    for(const ms of [900,1600,2600])setTimeout(()=>{try{w.close()}catch(e){}},ms+na)}
 }
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
@@ -208,12 +212,13 @@ function mapNoem(m,klaar){$('nt').textContent=m?'Naam van de map':'Nieuwe map';$
     const k=m||'m'+Date.now().toString(36);MAPNAAM[k]=t;schrijf('mapnamen',MAPNAAM);$('naamvak').close();mapOpen();klaar(k)};
   $('nweg').hidden=!m||Object.keys(MAPNAAM).length<2;$('nweg').onclick=()=>mapWis(m,klaar);
   $('naamvak').showModal();$('nin').focus();if(m)$('nin').select()}
-// Map weg na Ja. De beelden zelf blijven.
-function mapWis(m,klaar){const l=items.filter(i=>mapVan(i)===m),n=inMapTel(m),naar=opvang(m);$('wt').textContent='Map '+MAPNAAM[m]+' verwijderen?';
-  $('wu').textContent=n?(n===1?'Het beeld blijft bewaard en gaat naar ':'De '+n+' beelden blijven bewaard en gaan naar ')+MAPNAAM[naar]+'.':'De map is leeg.';
+// Map weg na Ja, met alles wat erin zit. Is het ledscherm er niet, dan gaat het daar de volgende keer af.
+function mapWis(m,klaar){const oud=new Set(lees('weg',[])),l=items.filter(i=>!oud.has(i.id)&&mapVan(i)===m),n=l.length,t=MAPNAAM[m];$('wt').textContent='Map '+t+' verwijderen?';
+  $('wu').textContent=n?(n===1?'Het beeld in deze map gaat ook weg':'Alle '+n+' beelden in deze map gaan ook weg')+'. Je kunt dit niet terugdraaien.':'De map is leeg.';
   $('wnee').onclick=()=>$('mapweg').close();
-  $('wja').onclick=()=>{schrijf('mappen2',{...lees('mappen2',{}),...Object.fromEntries(l.map(i=>[i.id,naar]))});const t=MAPNAAM[m];delete MAPNAAM[m];schrijf('mapnamen',MAPNAAM);
-    if(map===m){map=naar;schrijf('map',map)}$('mapweg').close();$('naamvak').close();mapOpen();zeg('Map '+t+' is verwijderd');klaar()};
+  $('wja').onclick=()=>{const naar=opvang(m);schrijf('weg',[...oud,...l.map(i=>i.id)]);schrijf('kastweg',[...new Set([...lees('kastweg',[]),...l.filter(i=>i.klaar!==false).map(i=>i.id)])]);
+    delete MAPNAAM[m];schrijf('mapnamen',MAPNAAM);if(map===m){map=naar;schrijf('map',map)}
+    $('mapweg').close();$('naamvak').close();toon();if(!tel)stuur('',99);zeg('Map '+t+' is verwijderd');klaar()};
   $('mapweg').showModal();$('wnee').focus()}
 $('ndicht').onclick=()=>$('naamvak').close();
 $('mapkop').onclick=()=>{const kies=m=>{$('mapmenu').close();naarMap(m)};mapMenu({titel:'Kies een map',nu:map,tel:inMapTel,kies,nieuw:kies})};
