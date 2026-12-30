@@ -205,22 +205,26 @@ function showStap(){const l=reeks.map(id=>items.find(i=>i.id===id)).filter(Boole
 function showLed(){
   stilTot=Date.now()+9000;if(stop)stop.abort();
   const mag=zichtbaar(), l=reeks.map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
-  const klaar=()=>{schrijf('aan','show-1');for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
-  // Staat deze lijst al op het kastje, dan is afspelen genoeg en vraagt iPhone niets.
-  const merk=l.map(i=>i.doos).join(); if(lees('showop','')===merk){stuur('program/play?'+q({id:'show-1',name:'Slideshow'}));klaar();return}
-  const J=JSON.stringify, p={id:'show-1',name:'Slideshow',width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
+  // Elke andere lijst krijgt een eigen plek op het kastje. Een lijst die er al staat, hoeft niet nog eens verstuurd.
+  const merk=l.map(i=>i.doos).join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
+  const nr='show-'+kort.toString(36), op=lees('shows',[]);
+  const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
+  if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow'}));klaar();return}
+  const J=JSON.stringify, p={id:nr,name:'Slideshow',width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
     property:J({backgroundColor:0,discountType:0,discountValue:0,marqueeDensity:0,marqueeMode:0,marqueeSpeed:0,marqueeStyle:0,marqueeWidth:0,audioMd5s:[]}),
-    windows:[{id:'show-w',x:0,y:0,width:512,height:512,mediaIndex:0,effectType:0,effectProperty:J({style:'m_1_1_64.bmp',dir:1,speed:1,bgStyle:0,bgSpeed:3,bgFireWorksWidth:2,bgFireWorksHeight:2,bgAnimSize:20,bgAnimNum:30,rotation:0}),
-      mediaList:l.map((i,n)=>{const [m,g,d]=i.doos.split('-');return {id:'show-'+nu+'-'+n,name:i.id+'.mp4',type:1,md5:m,size:+g,md5AndLength:m+'-'+g,path:'',duration:+d,alpha:1,width:512,height:512,thumb:'',
+    windows:[{id:nr+'-w',x:0,y:0,width:512,height:512,mediaIndex:0,effectType:0,effectProperty:J({style:'m_1_1_64.bmp',dir:1,speed:1,bgStyle:0,bgSpeed:3,bgFireWorksWidth:2,bgFireWorksHeight:2,bgAnimSize:20,bgAnimNum:30,rotation:0}),
+      mediaList:l.map((i,n)=>{const [m,g,d]=i.doos.split('-');return {id:nr+'-'+nu+'-'+n,name:i.id+'.mp4',type:1,md5:m,size:+g,md5AndLength:m+'-'+g,path:'',duration:+d,alpha:1,width:512,height:512,thumb:'',
         property:J({scaleType:1,volume:100,anim:'NONE',enterTime:2000,cropLeft:0,cropRight:0,cropTop:0,cropBottom:0,rotation:0,playCount:0,startTime:0,endTime:0,isVolumeGradual:false,alpha:1})}})}]};
-  const f=document.createElement('form'),v=document.createElement('input'),w=window.open('about:blank','ledscherm');
-  f.action=BOX+'uploadProgram';f.method='post';f.enctype='text/plain';f.target='ledscherm';f.hidden=true;v.type='hidden';v.name=J(p).slice(0,-1)+',"x":"';v.value='"}';f.append(v);document.body.append(f);f.submit();f.remove();
-  if(!w){klaar();return}
+  // Het formulier staat in het nieuwe, lege venster en niet in deze beveiligde pagina.
+  const w=window.open('about:blank','ledscherm');if(!w){zeg('Slideshow niet verstuurd');return}
+  const vul=D=>{const f=D.createElement('form'),v=D.createElement('input');f.action=BOX+'uploadProgram';f.method='post';f.enctype='text/plain';f.hidden=true;
+    if(D===document)f.target='ledscherm';v.type='hidden';v.name=J(p).slice(0,-1)+',"x":"';v.value='"}';f.append(v);D.body.append(f);f.submit()};
+  try{vul(w.document)}catch(e){vul(document)}
   // iPhone vraagt eerst of het formulier weg mag. Pas als het venster bij het kastje is (dan mogen we er niet
   // meer in kijken) is de lijst verstuurd; dan sluiten we het.
-  zeg('Tik op Verzend');const t0=Date.now(),k=setInterval(()=>{
+  zeg('Slideshow versturen');const t0=Date.now(),k=setInterval(()=>{
     stilTot=Date.now()+5000;let weg=false;try{if(w.closed)weg=null;else void w.location.href}catch(e){weg=true}
-    if(weg){clearInterval(k);schrijf('showop',bij?merk:'');klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
+    if(weg){clearInterval(k);if(bij)schrijf('shows',[...new Set([...lees('shows',[]),nr])]);klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
     else if(weg===null||Date.now()-t0>90000){clearInterval(k);zeg('Slideshow niet verstuurd');try{w.close()}catch(e){}}},300);
 }
 $('start').onclick=()=>{$('show').close();if(!tel)return showLed();showPlek=0;showStap()};
