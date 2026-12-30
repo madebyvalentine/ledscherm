@@ -3,8 +3,9 @@
 # Alleen wat ontbreekt wordt gemaakt; is een film veranderd, gooi dan b/K en o/*K* weg.
 import subprocess,json,os,sys
 import cv2,numpy as np
+from puzzel import Puzzel
 W,H,N=344,172,60
-FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,9.4)}
+FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,9.4),"familiefoto-2":("puzzel",6.1,12.4)}
 ALS={"reclamebord-werk":"reclamebord-3"}   # film staat elders; eerste en laatste beeld zijn gelijk
 os.makedirs('o',exist_ok=True);os.makedirs('b',exist_ok=True)
 def enc(uit,crf):return subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 512x512 -r 30 -i - -an -c:v libx264 -profile:v baseline -pix_fmt yuv420p -preset slow -crf {crf} -movflags +faststart {uit}'.split(),stdin=subprocess.PIPE)
@@ -24,6 +25,8 @@ def stap(a,b,soort,u):
     a,b=a.astype(np.float32),b.astype(np.float32)
     if soort=='hoeken':
         r=2.06-2.16*u;m=np.clip((D-r)/.05,0,1)[...,None];return a*(1-m)+b*m
+    if soort=='puzzel':
+        t=u;q=Puzzel(b);n=1-np.clip((t-.93)/.07,0,1);return q.beeld(a,t*2,1.86,.6,n)
     if soort=='zijkanten':
         d=(W/2)*(1-u);L=cv2.warpAffine(b,np.float32([[1,0,-d],[0,1,0]]),(W,H));R=cv2.warpAffine(b,np.float32([[1,0,d],[0,1,0]]),(W,H))
         l=np.clip(W/2-d-X,0,1)[...,None];r=np.clip(X-(W/2+d)+1,0,1)[...,None];c=a*(1-l)+L*l;return c*(1-r)+R*r
@@ -37,6 +40,6 @@ for a in K:
         if a==b or os.path.exists(f):continue
         p=enc(f,18);s=FOTO.get(b,('rechts',))[0]
         for i in range(N):
-            t=i/(N-1);u=t*t*(3-2*t);c=np.zeros((512,512,3),np.uint8);c[:H,:W]=np.clip(stap(laatst[a],eerst[b],s,u)+.5,0,255) if 0<i<N-1 else (laatst[a] if i==0 else eerst[b]);p.stdin.write(c.tobytes())
+            t=i/(N-1);u=t if s=='puzzel' else t*t*(3-2*t);c=np.zeros((512,512,3),np.uint8);c[:H,:W]=np.clip(stap(laatst[a],eerst[b],s,u)+.5,0,255) if 0<i<N-1 else (laatst[a] if i==0 else eerst[b]);p.stdin.write(c.tobytes())
         p.stdin.close();p.wait();n+=1
 print(n,'overgangen gemaakt')
