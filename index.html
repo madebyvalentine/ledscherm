@@ -66,7 +66,13 @@ body.vol{overflow:hidden}
 #naarshow{background:#ffb020!important;color:#17130a}#inst #licht{margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #38383f}
 #show{width:min(94vw,440px);max-height:92dvh;padding:0;overflow:hidden}#show[open]{display:flex;flex-direction:column}
 #show .top{display:block;padding:20px 18px 12px}#show .top p{margin:0;font-size:15px}
-#show .mapkeus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}#show .mapkeus button{min-height:46px;padding:0;font-size:16px;background:#17171a;border:2px solid #38383f;color:#c4c1b8}#show .mapkeus button[aria-pressed=true]{border-color:#ffb020;color:#fff}
+#mapknop{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:12px;padding:0 16px;font-size:17px;text-align:left;background:#17171a;border:2px solid #ffb020;color:#fff}
+#mapknop span{color:#a9a69d}#mapknop b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mapknop svg{width:20px;height:20px;color:#ffb020}
+#mapmenu{width:min(90vw,400px);max-height:80dvh;padding:0;overflow:hidden}#mapmenu[open]{display:flex;flex-direction:column}#mapmenu h2{padding:20px 18px 12px;margin:0}
+#mapmenu #mrij{display:block;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:0 12px}
+#mapmenu #mrij button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;min-height:54px;margin:0 0 6px;padding:8px 14px;font-size:17px;text-align:left;overflow-wrap:anywhere;background:#17171a;border:2px solid #17171a}
+#mapmenu #mrij button[aria-pressed=true]{border-color:#ffb020}#mapmenu small{font-size:15px;color:#a9a69d}
+#mapmenu .mvoet{display:block;padding:12px 18px 18px;border-top:1px solid #38383f}#mdicht{width:100%}
 #show .rij{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px;flex:1;min-height:0}
 #show h3{margin:10px 0 8px;font-size:15px;font-weight:600;color:#ffc65c}
 #show .vak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -85,7 +91,8 @@ body.vol{overflow:hidden}
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="lagen"></div></div></div>
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="klaar">Sluiten</button></dialog>
-<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><div class="mapkeus" role="group" aria-label="Uit welke map"><button data-uit="alles">Alles</button><button data-uit="werk">Auto</button><button data-uit="prive">Privé</button></div></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="mapmenu" aria-labelledby="mt"><h2 id="mt">Kies een map</h2><div id="mrij"></div><div class="mvoet"><button id="mdicht">Terug</button></div></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -186,25 +193,31 @@ $('tand').onclick=()=>{felUit=lees('fel',100);$('schuif').value=felUit;felToon()
 let reeks=lees('show',[]), showKlok=0, showPlek=0, showBeurt=0;
 const showSec=()=>lees('showsec',10), zichtbaar=()=>{const weg=new Set(lees('weg',[]));return items.filter(i=>i.id!=='led-scherm-uit'&&!weg.has(i.id)&&(tel||i.klaar!==false&&i.doos))};
 // Uit welke map: de slideshow speelt alleen wat in de gekozen map staat. Keuzes in de andere map blijven bewaard.
-const uitMap=()=>lees('showmap','alles'), inMap=i=>uitMap()==='alles'||mapVan(i)===uitMap();
+const uitMap=()=>{const m=lees('showmap','alles');return MAPNAAM[m]?m:'alles'}, inMap=i=>uitMap()==='alles'||mapVan(i)===uitMap();
 const gekozen=()=>reeks.filter(id=>{const i=items.find(x=>x.id===id);return i&&inMap(i)});
 function showToon(){
   const mag=new Set(zichtbaar().map(i=>i.id));if(tel)reeks=reeks.filter(id=>mag.has(id));
   const g=gekozen();
   for(const b of document.querySelectorAll('#srij button')){const n=g.indexOf(b.dataset.id);b.setAttribute('aria-pressed',n>=0);b.querySelector('b').textContent=n<0?'':n+1}
   for(const b of document.querySelectorAll('.tijd button'))b.setAttribute('aria-pressed',+b.dataset.sec===showSec());
-  for(const b of document.querySelectorAll('.mapkeus button'))b.setAttribute('aria-pressed',b.dataset.uit===uitMap());
+  $('mapnaam').textContent=MAPNAAM[uitMap()]||'Alle mappen';
   $('sp').textContent=g.length?g.length+(g.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
   $('start').disabled=!g.length;$('start').textContent=tel?'Start op je telefoon':'Start op het ledscherm'}
 function showLijst(){const v=$('srij');v.textContent='';
-  for(const m of ['werk','prive']){if(uitMap()!=='alles'&&uitMap()!==m)continue;const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
+  for(const m of Object.keys(MAPNAAM)){if(uitMap()!=='alles'&&uitMap()!==m)continue;const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
     const h=document.createElement('h3'),d=document.createElement('div');h.textContent=MAPNAAM[m];d.className='vak';
     for(const i of l){const b=document.createElement('button'),im=document.createElement('img'),t=document.createElement('span'),n=document.createElement('b');b.dataset.id=i.id;im.src=i.beeld;im.alt='';t.textContent=i.naam;b.append(im,n,t);
       b.onclick=()=>{reeks=reeks.includes(i.id)?reeks.filter(x=>x!==i.id):[...reeks,i.id];schrijf('show',reeks);showToon()};d.append(b)}
     v.append(h,d)}
   showToon();v.scrollTop=0}
 $('naarshow').onclick=()=>{if(!items)return;$('inst').close();showLijst();$('show').showModal();$('srij').scrollTop=0;$('sdicht').focus()};
-for(const b of document.querySelectorAll('.mapkeus button'))b.onclick=()=>{schrijf('showmap',b.dataset.uit);showLijst()};
+// Menu met alle mappen uit MAPNAAM, ook als het er 20 zijn.
+$('mapknop').onclick=()=>{const v=$('mrij'),z=zichtbaar();v.textContent='';let nu;
+  for(const m of ['alles',...Object.keys(MAPNAAM)]){const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('small');
+    b.dataset.uit=m;t.textContent=MAPNAAM[m]||'Alle mappen';n.textContent=m==='alles'?z.length:z.filter(i=>mapVan(i)===m).length;b.setAttribute('aria-pressed',m===uitMap());if(m===uitMap())nu=b;
+    b.onclick=()=>{schrijf('showmap',m);$('mapmenu').close();showLijst()};b.append(t,n);v.append(b)}
+  $('mapmenu').showModal();nu.scrollIntoView({block:'center'});nu.focus({preventScroll:true})};
+$('mdicht').onclick=()=>$('mapmenu').close();
 $('vol').onclick=()=>{for(const b of document.querySelectorAll('#srij button'))if(!reeks.includes(b.dataset.id))reeks.push(b.dataset.id);schrijf('show',reeks);showToon()};
 for(const b of document.querySelectorAll('.tijd button'))b.onclick=()=>{schrijf('showsec',+b.dataset.sec);showToon()};
 $('leeg').onclick=()=>{const g=gekozen();reeks=reeks.filter(id=>!g.includes(id));schrijf('show',reeks);showToon()};
