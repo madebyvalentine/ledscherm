@@ -75,6 +75,7 @@ body.vol{overflow:hidden}
 #mapkop{border-radius:14px;margin-top:10px}#mapkop[hidden],#mappen[hidden],#mnieuw[hidden]{display:none}#mappen .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #mnieuw{width:100%;margin-bottom:8px;background:#ffb020;color:#17130a}#mapmenu p{padding:0 18px;margin:-4px 0 12px;font-size:15px}#mapmenu p:empty{display:none}
 #naamvak input{display:block;width:100%;min-height:54px;margin:12px 0 6px;padding:0 14px;font:inherit;font-size:18px;color:#fff;background:#17171a;border:2px solid #ffb020;border-radius:12px;-webkit-appearance:none}#naamvak p{min-height:22px;margin:0 0 12px;color:#ff9d8a;font-size:15px}#nop{background:#ffb020;color:#17130a}
+#nweg{width:100%;margin-top:10px;background:none;color:#ff9d8a}#nweg[hidden]{display:none}#wja{background:#c8372d;color:#fff}#wt{overflow-wrap:anywhere}
 #mapmenu .mvoet{display:block;padding:12px 18px 18px;border-top:1px solid #38383f}#mdicht{width:100%}
 #show .rij{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px;flex:1;min-height:0}
 #show h3{margin:10px 0 8px;font-size:15px;font-weight:600;color:#ffc65c}
@@ -96,7 +97,8 @@ body.vol{overflow:hidden}
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="naarmap">Mappen</button><button id="klaar">Sluiten</button></dialog>
 <dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><p class="tijdled">Elk beeld speelt helemaal af, dan komt het volgende. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="mapmenu" aria-labelledby="mt"><h2 id="mt"></h2><p id="mu"></p><div id="mrij"></div><div class="mvoet"><button id="mnieuw">Nieuwe map</button><button id="mdicht">Terug</button></div></dialog>
-<dialog id="naamvak" aria-labelledby="nt"><form id="nf"><h2 id="nt"></h2><input id="nin" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" aria-labelledby="nt" aria-describedby="nfout"><p id="nfout" role="alert"></p><div><button type="button" id="ndicht">Terug</button><button id="nop">Opslaan</button></div></form></dialog>
+<dialog id="naamvak" aria-labelledby="nt"><form id="nf"><h2 id="nt"></h2><input id="nin" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" aria-labelledby="nt" aria-describedby="nfout"><p id="nfout" role="alert"></p><div><button type="button" id="ndicht">Terug</button><button id="nop">Opslaan</button></div><button type="button" id="nweg">Map verwijderen</button></form></dialog>
+<dialog id="mapweg" aria-labelledby="wt"><h2 id="wt"></h2><p id="wu"></p><div><button id="wnee">Nee</button><button id="wja">Ja</button></div></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -176,16 +178,18 @@ async function haalFilms(c){for(const i of items){if(!i.tel||films[i.tel])contin
   films[i.tel]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){}}}
 // Mappen: elk beeld staat in Auto (sleutel: werk) of Prive. Wat hij zelf verplaatst, onthoudt de telefoon. 'Scherm uit' staat in allebei.
 // Namen en nieuwe mappen (sleutel m<tijd>) staan in 'mapnamen'. Bij 2 mappen zijn er twee knoppen, bij meer een menu.
-const MAPNAAM=Object.assign({werk:'Auto',prive:'Privé'},lees('mapnamen',{}));
-let map=lees('map','werk');if(!MAPNAAM[map])map='werk';
-const mapVan=i=>{if(i.map==='beide')return 'beide';const m=lees('mappen2',{})[i.id];return MAPNAAM[m]?m:i.map||'prive'};
+const MAPNAAM=lees('mapnamen',{werk:'Auto',prive:'Privé'});
+// Waar beelden heen gaan als hun map weg is: liever Prive dan Auto, zodat een privefoto niet ongemerkt bij het werk komt.
+const opvang=m=>m!=='prive'&&MAPNAAM.prive?'prive':Object.keys(MAPNAAM).find(k=>k!==m), tweeKnop=()=>Object.keys(MAPNAAM).length===2&&!!MAPNAAM.werk&&!!MAPNAAM.prive;
+let map=lees('map','werk');if(!MAPNAAM[map])map=Object.keys(MAPNAAM)[0];
+const mapVan=i=>{if(i.map==='beide')return 'beide';const m=lees('mappen2',{})[i.id];return MAPNAAM[m]?m:MAPNAAM[i.map]?i.map:opvang()};
 const inMapTel=m=>[...lijst.children].filter(d=>mapVan(items.find(x=>x.id===d.dataset.id))===m).length;
 function mapOpen(){
-  const K=Object.keys(MAPNAAM),veel=K.length>2;
+  const veel=!tweeKnop();
   for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m!=='beide'&&m!==map;
     const b=d.querySelector('.map'); if(b)b.textContent=veel?'Andere map':'Naar '+MAPNAAM[m==='werk'?'prive':'werk']}
   $('mappen').hidden=veel;$('mapkop').hidden=!veel;$('kopnaam').textContent=MAPNAAM[map];
-  for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('.mn').textContent=MAPNAAM[b.dataset.map];b.querySelector('small').textContent=items?inMapTel(b.dataset.map):''}}
+  for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('.mn').textContent=MAPNAAM[b.dataset.map]||'';b.querySelector('small').textContent=items?inMapTel(b.dataset.map):''}}
 const naarMap=m=>{map=m;schrijf('map',map);mapOpen();zeg('Tik op een beeld');scrollTo(0,0)};
 for(const b of document.querySelectorAll('#mappen button'))b.onclick=()=>naarMap(b.dataset.map);
 // Een menu voor alle keuzes van een map, ook als het er 20 zijn. o: titel, uitleg, alles (rij 'Alle mappen'), nu, tel, kies, nieuw.
@@ -202,10 +206,18 @@ function mapNoem(m,klaar){$('nt').textContent=m?'Naam van de map':'Nieuwe map';$
     if(!t){$('nfout').textContent='Vul een naam in';return}
     if(zelfde('Alle mappen')||Object.keys(MAPNAAM).some(k=>k!==m&&zelfde(MAPNAAM[k]))){$('nfout').textContent='Die naam bestaat al';return}
     const k=m||'m'+Date.now().toString(36);MAPNAAM[k]=t;schrijf('mapnamen',MAPNAAM);$('naamvak').close();mapOpen();klaar(k)};
+  $('nweg').hidden=!m||Object.keys(MAPNAAM).length<2;$('nweg').onclick=()=>mapWis(m,klaar);
   $('naamvak').showModal();$('nin').focus();if(m)$('nin').select()}
+// Map weg na Ja. De beelden zelf blijven.
+function mapWis(m,klaar){const l=items.filter(i=>mapVan(i)===m),n=inMapTel(m),naar=opvang(m);$('wt').textContent='Map '+MAPNAAM[m]+' verwijderen?';
+  $('wu').textContent=n?(n===1?'Het beeld blijft bewaard en gaat naar ':'De '+n+' beelden blijven bewaard en gaan naar ')+MAPNAAM[naar]+'.':'De map is leeg.';
+  $('wnee').onclick=()=>$('mapweg').close();
+  $('wja').onclick=()=>{schrijf('mappen2',{...lees('mappen2',{}),...Object.fromEntries(l.map(i=>[i.id,naar]))});const t=MAPNAAM[m];delete MAPNAAM[m];schrijf('mapnamen',MAPNAAM);
+    if(map===m){map=naar;schrijf('map',map)}$('mapweg').close();$('naamvak').close();mapOpen();zeg('Map '+t+' is verwijderd');klaar()};
+  $('mapweg').showModal();$('wnee').focus()}
 $('ndicht').onclick=()=>$('naamvak').close();
 $('mapkop').onclick=()=>{const kies=m=>{$('mapmenu').close();naarMap(m)};mapMenu({titel:'Kies een map',nu:map,tel:inMapTel,kies,nieuw:kies})};
-function mapBeheer(){mapMenu({titel:'Mappen',uitleg:'Tik op een map om de naam te veranderen.',tel:()=>'Wijzig',kies:m=>mapNoem(m,mapBeheer),nieuw:mapBeheer})}
+function mapBeheer(){mapMenu({titel:'Mappen',uitleg:'Tik op een map om de naam te veranderen of de map te verwijderen.',tel:()=>'Wijzig',kies:m=>mapNoem(m,mapBeheer),nieuw:mapBeheer})}
 $('naarmap').onclick=()=>{if(!items)return;$('inst').close();mapBeheer()};
 // Helderheid van het ledscherm, achter het tandwiel. Versturen gebeurt met een tik op de gele knop: bij het
 // loslaten van het schuifje vraagt iPhone eerst of er een pop-up mag. Kan het op de achtergrond, dan wel meteen.
@@ -311,7 +323,7 @@ function toon(){
     d.className='beeld'+(i.id===aan?' aan':'')+(i.klaar===false?' nogniet':'');d.dataset.id=i.id;k.className='kies';k.setAttribute('aria-label',i.naam+' laten zien');im.src=i.beeld;im.alt='';k.append(im);
     o.className='onder';n.className='naam';n.textContent=i.naam;if(i.klaar===false){const z=document.createElement('span');z.className='later';z.textContent='Nog niet op het ledscherm';n.append(z)}w.className='wis';w.textContent='Verwijderen';w.setAttribute('aria-label',i.naam+' verwijderen');o.append(n);if(i.map!=='beide'){const v=document.createElement('button');v.className='wis map';v.setAttribute('aria-label',i.naam+' naar de andere map');
       v.onclick=()=>{const zet=naar=>{$('mapmenu').close();schrijf('mappen2',{...lees('mappen2',{}),[i.id]:naar});mapOpen();zeg(i.naam+' staat nu in '+MAPNAAM[naar])};
-        if(Object.keys(MAPNAAM).length<3)return zet(mapVan(i)==='werk'?'prive':'werk');mapMenu({titel:i.naam,uitleg:'Naar welke map?',nu:mapVan(i),tel:inMapTel,kies:zet,nieuw:zet})};o.append(v)}o.append(w);d.append(k,o);
+        if(tweeKnop())return zet(mapVan(i)==='werk'?'prive':'werk');mapMenu({titel:i.naam,uitleg:'Naar welke map?',nu:mapVan(i),tel:inMapTel,kies:zet,nieuw:zet})};o.append(v)}o.append(w);d.append(k,o);
     k.onclick=()=>{if(tel){if(Date.now()-sinds>250)groot(i);return}if(i.klaar===false){zeg(i.naam+' staat nog niet op het ledscherm');return}speel(i);schrijf('aan',i.id);for(const x of lijst.children)x.classList.toggle('aan',x===d)};
     w.onclick=()=>{teWissen=i;$('vt').textContent=i.naam+' verwijderen?';$('vraag').showModal();$('nee').focus()};
     lijst.append(d);
