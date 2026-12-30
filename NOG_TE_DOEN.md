@@ -1,1 +1,1 @@
-- Kerstfoto's (30 december): items.json gebruikt voor de slideshow op het ledscherm tijdelijk de oude films. Staan alle foto-kerst films uit over.json en de 4 items (led-/uit-foto-kerst*) op het kastje, draai dan maak.py en push.
+- Kerstfoto's en familiefoto-2 (30 december): items.json gebruikt voor de slideshow op het ledscherm tijdelijk de oude films. Staan alle foto-kerst en familiefoto-2 films uit over.json en de 6 items (led-/uit-foto-kerst*, led-/uit-familiefoto-2) op het kastje, draai dan maak.py en push.
