@@ -5,7 +5,7 @@ import subprocess,json,os,sys
 import cv2,numpy as np
 from puzzel import Puzzel
 W,H,N=344,172,60
-FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,13.15),"familiefoto-2":("puzzel",6.1,20.1),"familiefoto-3":("cirkel",3.5,17.5)}
+FOTO={"foto-kerstboom":("hoeken",3.15,11.35),"foto-kerst-thuis":("boven",3.15,11.35),"familiefoto":("zijkanten",3.15,13.15),"familiefoto-2":("puzzel",6.1,16.1),"familiefoto-3":("cirkel",3.5,13.5)}
 ALS={"reclamebord-werk":"reclamebord-3"}   # film staat elders; eerste en laatste beeld zijn gelijk
 os.makedirs('o',exist_ok=True);os.makedirs('b',exist_ok=True)
 def enc(uit,crf):return subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 512x512 -r 30 -i - -an -c:v libx264 -profile:v baseline -pix_fmt yuv420p -preset slow -crf {crf} -movflags +faststart {uit}'.split(),stdin=subprocess.PIPE)

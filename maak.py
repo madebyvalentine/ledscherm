@@ -15,7 +15,7 @@ MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","f
 MAPNAAM={"familiefoto-2":"Familie Buiten","familiefoto-3":"Familie Buiten"}
 # Lichtkrant: na de film v/ speelt het kastje l/ zo vaak achter elkaar (keer), zodat alleen de tekst ronddraait en de foto
 # niet steeds opnieuw opkomt. Op de telefoon springt de film aan het eind terug naar deze seconde.
-LUS={"familiefoto":(350,20),"familiefoto-2":(250,14),"familiefoto-3":(250,14)}
+LUS={"familiefoto":(350,20),"familiefoto-2":(350,20),"familiefoto-3":(350,20)}
 # Kenmerk van de film op het kastje: md5 van de eerste MB, grootte, lengte in ms. Nodig voor de slideshow.
 DOOS_ELDERS={"reclamebord-werk":"e7bf41acdb1a5e76cdd069bc557e2f3f-336980-15000"}
 def kenmerk(f):
