@@ -51,8 +51,8 @@ body.vol{overflow:hidden}
 .beeld[hidden]{display:none}
 .map{margin-left:auto;color:#ffc65c}
 .onder{gap:0;padding-right:4px}.naam{line-height:1.2;padding:6px 0}.wis{white-space:nowrap;padding:0 10px;font-size:14.5px}
-#kop{display:grid;grid-template-columns:1fr auto;gap:8px}.tel #kop{grid-template-columns:1fr}
-#tand{width:56px;border-radius:14px;background:#212126;color:#c4c1b8;display:grid;place-items:center;padding:0}.tel #tand{display:none}
+#kop{display:grid;grid-template-columns:1fr auto;gap:8px}
+#tand{width:56px;border-radius:14px;background:#212126;color:#c4c1b8;display:grid;place-items:center;padding:0}
 #tand svg{width:27px;height:27px}
 #fr{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 6px;font-size:17px}#fr output{font-size:30px;font-weight:700;color:#ffb020}
 #schuif{-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;background:none;touch-action:none}
@@ -61,11 +61,28 @@ body.vol{overflow:hidden}
 #schuif:focus-visible{outline:2px solid #ffb020;outline-offset:2px;border-radius:12px}
 #fe{display:flex;justify-content:space-between;color:#a9a69d;font-size:14px;margin-bottom:18px}
 #inst button{display:block;width:100%;margin-top:8px}#zet{background:#ffb020;color:#17130a}#inst #zet.al{background:#2b2b31;color:#a9a69d}
+.tel #licht{display:none}#inst #licht{display:block}.tel #inst #licht{display:none}#inst #fr,#inst #fe{display:flex}
+#naarshow{background:#ffb020!important;color:#17130a}#inst #licht{margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid #38383f}
+#show{width:min(94vw,440px);max-height:92dvh;padding:0;overflow:hidden}#show[open]{display:flex;flex-direction:column}
+#show .top{display:block;padding:20px 18px 12px}#show .top p{margin:0;font-size:15px}
+#show .rij{display:block;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px;flex:1;min-height:0}
+#show h3{margin:10px 0 8px;font-size:15px;font-weight:600;color:#ffc65c}
+#show .vak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#show .vak button{position:relative;padding:0;min-height:0;background:#17171a;border:3px solid #17171a;border-radius:12px;overflow:hidden;font-size:13px;font-weight:500;line-height:1.2;text-align:left}
+#show .vak img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}#show .vak span{display:block;padding:7px 9px 8px}
+#show .vak button[aria-pressed=true]{border-color:#ffb020}
+#show .vak b{position:absolute;top:6px;left:6px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:#ffb020;color:#17130a;font-size:18px;display:grid;place-items:center}
+#show .vak b:empty{display:none}
+#show .voet{display:block;padding:12px 18px 18px;border-top:1px solid #38383f;background:#212126}
+#show .tijd{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:6px;margin-bottom:10px;font-size:14px}
+#show .tijd button{min-height:44px;font-size:15px;padding:0}#show .tijd button[aria-pressed=true]{background:#ffb020;color:#17130a}
+#show .knop{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start{grid-column:1/-1;background:#ffb020;color:#17130a}#start:disabled{background:#2b2b31;color:#8d8a82}
 </style></head><body>
 <div id="balk"><div id="kop"><div class="waar" role="group" aria-label="Waar wil je het beeld zien?"><button class="opled">Ledscherm</button><button class="optel">Alleen telefoon</button></div><button id="tand" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.34 4.79L10.58 1.90L13.42 1.90L13.66 4.79L15.92 5.72L18.14 3.85L20.15 5.86L18.28 8.08L19.21 10.34L22.10 10.58L22.10 13.42L19.21 13.66L18.28 15.92L20.15 18.14L18.14 20.15L15.92 18.28L13.66 19.21L13.42 22.10L10.58 22.10L10.34 19.21L8.08 18.28L5.86 20.15L3.85 18.14L5.72 15.92L4.79 13.66L1.90 13.42L1.90 10.58L4.79 10.34L5.72 8.08L3.85 5.86L5.86 3.85L8.08 5.72ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8Z"/></svg></button></div><div id="mappen" role="group" aria-label="Map"><button data-map="werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Auto <small></small></button><button data-map="prive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.600l2.200 2.500h8.200A1.500 1.500 0 0 1 21 9v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z" fill="currentColor"/></svg>Privé <small></small></button></div></div>
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video></div></div>
-<dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button><button id="klaar">Sluiten</button></dialog>
+<dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="klaar">Sluiten</button></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd" role="group" aria-label="Seconden per beeld"><span>Per beeld</span><button data-sec="5">5 s</button><button data-sec="10">10 s</button><button data-sec="15">15 s</button><button data-sec="20">20 s</button></div><div class="knop"><button id="start"></button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="vraag" aria-labelledby="vt"><h2 id="vt"></h2><p>Weet je het zeker? Zorg dat je op de wifi van het ledscherm zit, dan gaat het daar ook af.</p><div><button id="nee">Nee</button><button id="ja">Ja</button></div></dialog>
 <script>
 const BOX='http://192.168.43.1:18080/', $=i=>document.getElementById(i), lijst=$('lijst');
@@ -110,7 +127,7 @@ async function kijk(){if(document.hidden||bezig||Date.now()<stilTot)return;bezig
     if(bij&&!er)setTimeout(kijk,1000)}finally{bezig=false}}
 // Geen ledscherm: vanzelf op Alleen telefoon. Wel een ledscherm: vanzelf op Ledscherm.
 // Een eigen keuze blijft staan tot de verbinding met het ledscherm komt of wegvalt.
-function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!$('vraag').open&&!$('inst').open)waar(!bij);zeg(meld)}
+function pas(){if(!hand&&bij!==null&&tel===bij&&$('groot').hidden&&!$('vraag').open&&!$('inst').open&&!$('show').open)waar(!bij);zeg(meld)}
 function terug(){if(document.hidden){wegSinds=Date.now();return}
   if(wegSinds&&Date.now()-wegSinds>60000){hand=false;bij=null;mis=0}kijk()}
 function stuur(pad){
@@ -129,16 +146,16 @@ for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPro
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
 function groot(i){
   const v=$('gv');$('gi').src=i.beeld;v.classList.remove('loopt');v.src=films[i.tel]||i.tel;v.muted=true;
-  $('groot').hidden=false;document.body.classList.add('vol');sinds=Date.now();v.play().catch(()=>{});wakkerHouden();
+  $('groot').hidden=false;document.body.classList.add('vol');sinds=Date.now();v.play().catch(()=>{});if(!wakker)wakkerHouden();
 }
-function klein(){const v=$('gv');$('groot').hidden=true;document.body.classList.remove('vol');sinds=Date.now();v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
+function klein(){const v=$('gv');clearTimeout(showKlok);$('groot').hidden=true;document.body.classList.remove('vol');sinds=Date.now();v.pause();v.removeAttribute('src');v.load();$('gi').removeAttribute('src');
   if(wakker){wakker.release().catch(()=>{});wakker=null}}
 // Een tik op het beeld gaat terug naar het beginscherm. Een dubbele tik telt als een.
 $('groot').onclick=()=>{if(Date.now()-sinds>250)klein()};
 $('gv').onplaying=()=>$('gv').classList.add('loopt');
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('groot').hidden)klein()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('groot').hidden){$('gv').play().catch(()=>{});wakkerHouden()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('groot').hidden){$('gv').play().catch(()=>{});wakker=null;wakkerHouden()}});
 // De filmpjes voor de telefoon klaarzetten, zodat ze ook zonder internet werken.
 async function haalFilms(c){for(const i of items){if(!i.tel||films[i.tel])continue;try{let r=await c.match(i.tel);
   if(!r){r=await fetch(i.tel);if(!r.ok)continue;await c.put(i.tel,r.clone())}
@@ -161,6 +178,28 @@ function felToon(){const v=+$('schuif').value, al=v===felUit;$('felw').textConte
 function felStuur(){const v=+$('schuif').value;stuur('setting/bright?'+q({bright:v}));felUit=v;schrijf('fel',v);felToon();zeg('Helderheid '+v+'%')}
 $('schuif').oninput=felToon;$('schuif').onchange=()=>{if(stil)felStuur()};$('zet').onclick=felStuur;
 $('tand').onclick=()=>{felUit=lees('fel',100);$('schuif').value=felUit;felToon();$('inst').showModal();$('klaar').focus()};
+// Slideshow: tik de beelden aan in de volgorde waarin ze moeten komen. Speelt op de telefoon.
+let reeks=lees('show',[]), showKlok=0, showPlek=0;
+const showSec=()=>lees('showsec',10), zichtbaar=()=>{const weg=new Set(lees('weg',[]));return items.filter(i=>i.id!=='led-scherm-uit'&&!weg.has(i.id))};
+function showToon(){
+  const mag=new Set(zichtbaar().map(i=>i.id));reeks=reeks.filter(id=>mag.has(id));
+  for(const b of document.querySelectorAll('#srij button')){const n=reeks.indexOf(b.dataset.id);b.setAttribute('aria-pressed',n>=0);b.querySelector('b').textContent=n<0?'':n+1}
+  for(const b of document.querySelectorAll('.tijd button'))b.setAttribute('aria-pressed',+b.dataset.sec===showSec());
+  $('sp').textContent=reeks.length?reeks.length+(reeks.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
+  $('start').disabled=!reeks.length;$('start').textContent='Start op je telefoon'}
+$('naarshow').onclick=()=>{if(!items)return;$('inst').close();const v=$('srij');v.textContent='';
+  for(const m of ['werk','prive']){const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
+    const h=document.createElement('h3'),d=document.createElement('div');h.textContent=MAPNAAM[m];d.className='vak';
+    for(const i of l){const b=document.createElement('button'),im=document.createElement('img'),t=document.createElement('span'),n=document.createElement('b');b.dataset.id=i.id;im.src=i.beeld;im.alt='';t.textContent=i.naam;b.append(im,n,t);
+      b.onclick=()=>{reeks=reeks.includes(i.id)?reeks.filter(x=>x!==i.id):[...reeks,i.id];schrijf('show',reeks);showToon()};d.append(b)}
+    v.append(h,d)}
+  showToon();$('show').showModal();v.scrollTop=0;$('sdicht').focus()};
+for(const b of document.querySelectorAll('.tijd button'))b.onclick=()=>{schrijf('showsec',+b.dataset.sec);showToon()};
+$('leeg').onclick=()=>{reeks=[];schrijf('show',reeks);showToon()};
+$('sdicht').onclick=()=>$('show').close();$('show').onclick=e=>{if(e.target===$('show'))$('show').close()};
+function showStap(){const l=reeks.map(id=>items.find(i=>i.id===id)).filter(Boolean);if(!l.length)return klein();
+  groot(l[showPlek++%l.length]);clearTimeout(showKlok);if(l.length>1)showKlok=setTimeout(showStap,showSec()*1000)}
+$('start').onclick=()=>{$('show').close();showPlek=0;showStap()};
 $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('inst'))$('inst').close()};
 // Scherm uit laat het beeld dat aanstaat zacht doven: elk beeld heeft daarvoor een eigen uit-film op het kastje.
 function speel(i){const nu=i.id==='led-scherm-uit'&&items.find(x=>x.id===lees('aan',null)&&x.dooft);
