@@ -205,12 +205,12 @@ function showStap(){const l=reeks.map(id=>items.find(i=>i.id===id)).filter(Boole
 function showLed(){
   stilTot=Date.now()+9000;if(stop)stop.abort();
   const mag=zichtbaar(), l=reeks.map(id=>mag.find(i=>i.id===id)).filter(Boolean), nu=Date.now(); if(!l.length)return;
-  // Elke andere lijst krijgt een eigen plek op het kastje. Een lijst die er al staat, hoeft niet nog eens verstuurd.
+  // Elke andere lijst krijgt een eigen plek op het kastje, met een eigen naam: twee items met dezelfde naam bewaart het kastje niet. Een lijst die er al staat, hoeft niet nog eens verstuurd.
   const merk=l.map(i=>i.doos).join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
-  const nr='show-'+kort.toString(36), op=[...lees('shows',[]),'show-1pn8l61'];  // die laatste is vanaf de pc op het kastje gezet
+  const nr='show-'+kort.toString(36), op=[...lees('shows2',[]),'show-1pn8l61'];  // die laatste is vanaf de pc op het kastje gezet
   const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
-  if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow'}));klaar();return}
-  const J=JSON.stringify, p={id:nr,name:'Slideshow',width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
+  if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow '+nr}));klaar();return}
+  const J=JSON.stringify, p={id:nr,name:'Slideshow '+nr,width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
     property:J({backgroundColor:0,discountType:0,discountValue:0,marqueeDensity:0,marqueeMode:0,marqueeSpeed:0,marqueeStyle:0,marqueeWidth:0,audioMd5s:[]}),
     windows:[{id:nr+'-w',x:0,y:0,width:512,height:512,mediaIndex:0,effectType:0,effectProperty:J({style:'m_1_1_64.bmp',dir:1,speed:1,bgStyle:0,bgSpeed:3,bgFireWorksWidth:2,bgFireWorksHeight:2,bgAnimSize:20,bgAnimNum:30,rotation:0}),
       mediaList:l.map((i,n)=>{const [m,g,d]=i.doos.split('-');return {id:nr+'-'+nu+'-'+n,name:i.id+'.mp4',type:1,md5:m,size:+g,md5AndLength:m+'-'+g,path:'',duration:+d,alpha:1,width:512,height:512,thumb:'',
@@ -224,7 +224,7 @@ function showLed(){
   // meer in kijken) is de lijst verstuurd; dan sluiten we het.
   zeg('Slideshow versturen');const t0=Date.now(),k=setInterval(()=>{
     stilTot=Date.now()+5000;let weg=false;try{if(w.closed)weg=null;else void w.location.href}catch(e){weg=true}
-    if(weg){clearInterval(k);if(bij)schrijf('shows',[...new Set([...lees('shows',[]),nr])]);klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
+    if(weg){clearInterval(k);if(bij)schrijf('shows2',[...new Set([...lees('shows2',[]),nr])]);klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
     else if(weg===null||Date.now()-t0>90000){clearInterval(k);zeg('Slideshow niet verstuurd');try{w.close()}catch(e){}}},300);
 }
 $('start').onclick=()=>{$('show').close();if(!tel)return showLed();showPlek=0;showStap()};
