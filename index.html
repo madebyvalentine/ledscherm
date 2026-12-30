@@ -210,7 +210,9 @@ function showLijst(){const v=$('srij');v.textContent='';
       b.onclick=()=>{reeks=reeks.includes(i.id)?reeks.filter(x=>x!==i.id):[...reeks,i.id];schrijf('show',reeks);showToon()};d.append(b)}
     v.append(h,d)}
   showToon();v.scrollTop=0}
-$('naarshow').onclick=()=>{if(!items)return;$('inst').close();showLijst();$('show').showModal();$('srij').scrollTop=0;$('sdicht').focus()};
+// Een nieuwe slideshow begint leeg. Alleen als het versturen mislukte, staan de keuzes er nog.
+let behoud=false;
+$('naarshow').onclick=()=>{if(!items)return;if(!behoud){reeks=[];schrijf('show',reeks)}behoud=false;$('inst').close();showLijst();$('show').showModal();$('srij').scrollTop=0;$('sdicht').focus()};
 // Menu met alle mappen uit MAPNAAM, ook als het er 20 zijn.
 $('mapknop').onclick=()=>{const v=$('mrij'),z=zichtbaar();v.textContent='';let nu;
   for(const m of ['alles',...Object.keys(MAPNAAM)]){const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('small');
@@ -257,14 +259,14 @@ function showLed(){
   const merk=F.join(); let kort=5381;for(const c of merk)kort=(kort*33^c.charCodeAt(0))>>>0;
   const nr='show-'+kort.toString(36), op=[...lees('shows3',[]),'show-rryll1','show-138orcr','show-uwgopi'];  // die drie zijn vanaf de pc gezet
   const klaar=()=>{schrijf('aan',nr);for(const x of lijst.children)x.classList.remove('aan');zeg('Slideshow met '+l.length+(l.length===1?' beeld':' beelden'))};
-  if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow '+nr}));klaar();return}
+  if(op.includes(nr)){stuur('program/play?'+q({id:nr,name:'Slideshow '+nr}));behoud=!bij;klaar();return}
   const J=JSON.stringify, p={id:nr,name:'Slideshow '+nr,width:512,height:512,play:true,isDefault:false,isUsbProgram:false,playTime:0,adapterScreen:1,screen:[],thumb:'',time:nu,
     property:J({backgroundColor:0,discountType:0,discountValue:0,marqueeDensity:0,marqueeMode:0,marqueeSpeed:0,marqueeStyle:0,marqueeWidth:0,audioMd5s:[]}),
     windows:[{id:nr+'-w',x:0,y:0,width:512,height:512,mediaIndex:0,effectType:0,effectProperty:J({style:'m_1_1_64.bmp',dir:1,speed:1,bgStyle:0,bgSpeed:3,bgFireWorksWidth:2,bgFireWorksHeight:2,bgAnimSize:20,bgAnimNum:30,rotation:0}),
       mediaList:F.map((k,n)=>{const [m,g,d]=k.split('-');return {id:nr+'-'+nu+'-'+n,name:nr+'-'+n+'.mp4',type:1,md5:m,size:+g,md5AndLength:m+'-'+g,path:'',duration:+d,alpha:1,width:512,height:512,thumb:'',
         property:J({scaleType:1,volume:100,anim:'NONE',enterTime:2000,cropLeft:0,cropRight:0,cropTop:0,cropBottom:0,rotation:0,playCount:0,startTime:0,endTime:0,isVolumeGradual:false,alpha:1})}})}]};
   // Het formulier staat in het nieuwe, lege venster en niet in deze beveiligde pagina.
-  const w=window.open('about:blank','ledscherm');if(!w){zeg('Slideshow niet verstuurd');return}
+  const w=window.open('about:blank','ledscherm');if(!w){behoud=true;zeg('Slideshow niet verstuurd');return}
   const vul=D=>{const f=D.createElement('form'),v=D.createElement('input');f.action=BOX+'uploadProgram';f.method='post';f.enctype='text/plain';f.hidden=true;
     if(D===document)f.target='ledscherm';v.type='hidden';v.name=J(p).slice(0,-1)+',"x":"';v.value='"}';f.append(v);D.body.append(f);f.submit()};
   try{vul(w.document)}catch(e){vul(document)}
@@ -273,7 +275,7 @@ function showLed(){
   zeg('Slideshow versturen');const t0=Date.now(),k=setInterval(()=>{
     stilTot=Date.now()+5000;let weg=false;try{if(w.closed)weg=null;else void w.location.href}catch(e){weg=true}
     if(weg){clearInterval(k);if(bij)schrijf('shows3',[...new Set([...lees('shows3',[]),nr])]);klaar();for(const ms of [900,1800,3000])setTimeout(()=>{try{w.close()}catch(e){}},ms)}
-    else if(weg===null||Date.now()-t0>90000){clearInterval(k);zeg('Slideshow niet verstuurd');try{w.close()}catch(e){}}},300);
+    else if(weg===null||Date.now()-t0>90000){clearInterval(k);behoud=true;zeg('Slideshow niet verstuurd');try{w.close()}catch(e){}}},300);
 }
 $('start').onclick=()=>{$('show').close();if(!tel)return showLed();sinds=Date.now();showBeurt++;showPlek=0;showStap()};
 $('klaar').onclick=()=>$('inst').close();$('inst').onclick=e=>{if(e.target===$('inst'))$('inst').close()};
