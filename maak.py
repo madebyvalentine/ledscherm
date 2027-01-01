@@ -1,7 +1,7 @@
 import json,os,hashlib
 N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","familiefoto-2":"Familiefoto 2","familiefoto-3":"Familiefoto 3","familiefilm":"Familiefilm","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
 # Beelden die nog niet op het kastje staan. De app speelt ze dan alleen op de telefoon.
-NOG_NIET={"familiefilm"}
+NOG_NIET=set()
 # Vast nummer (id) op het kastje per beeld. Vervang je een filmpje, geef het nieuwe bestand dan hier het id
 # van het oude. Dan blijft een telefoon met een oude lijst werken en geeft hij geen code 406.
 VAST={"reclamebord-3":"led-reclamebord","boze-ogen-angry-2":"led-boze-ogen-angry","lachende-mond-9":"led-lachende-mond-6","boze-ogen-opletten-5":"led-boze-ogen-opletten-3","boze-ogen-4":"led-boze-ogen-3","vriendelijke-ogen-thanks-4":"led-vriendelijke-ogen-thanks-3","ogen-4":"led-ogen-3"}

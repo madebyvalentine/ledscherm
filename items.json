@@ -413,7 +413,7 @@
  {
   "id": "led-familiefilm",
   "naam": "Familiefilm",
-  "klaar": false,
+  "klaar": true,
   "doos": "913f68758891c9cf1762a61c8366c7e6-879930-20000",
   "van": {
    "led-reclamebord": "469bf223b2ca6b81416f1ac2136b6569-127235-2000",
