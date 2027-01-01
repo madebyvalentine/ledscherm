@@ -1,7 +1,7 @@
 import json,os,hashlib
-N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","familiefoto-2":"Familiefoto 2","familiefoto-3":"Familiefoto 3","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
+N={"scherm-uit":"Scherm uit","reclamebord-3":"Reclamebord TBB","reclamebord-werk":"Aan het werk TBB","boze-ogen-opletten-5":"Boze ogen Opletten","boze-ogen-4":"Boze ogen","boze-ogen-angry-2":"Boze ogen Angry","vriendelijke-ogen-thanks-4":"Vriendelijke ogen Thanks","lachende-mond-9":"Lachende mond","ogen-4":"Ogen","familiefoto":"Familiefoto","familiefoto-2":"Familiefoto 2","familiefoto-3":"Familiefoto 3","familiefilm":"Familiefilm","foto-kerstboom":"Foto kerstboom","foto-kerst-thuis":"Foto kerst thuis","duim-voorkant":"Duim Thanks"}
 # Beelden die nog niet op het kastje staan. De app speelt ze dan alleen op de telefoon.
-NOG_NIET=set()
+NOG_NIET={"familiefilm"}
 # Vast nummer (id) op het kastje per beeld. Vervang je een filmpje, geef het nieuwe bestand dan hier het id
 # van het oude. Dan blijft een telefoon met een oude lijst werken en geeft hij geen code 406.
 VAST={"reclamebord-3":"led-reclamebord","boze-ogen-angry-2":"led-boze-ogen-angry","lachende-mond-9":"led-lachende-mond-6","boze-ogen-opletten-5":"led-boze-ogen-opletten-3","boze-ogen-4":"led-boze-ogen-3","vriendelijke-ogen-thanks-4":"led-vriendelijke-ogen-thanks-3","ogen-4":"led-ogen-3"}
@@ -10,9 +10,9 @@ ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5
 # Scherpe versie voor 'Alleen telefoon' (1032x516). Staat in t/, of op een ander adres.
 TEL_ELDERS={"reclamebord-werk":"https://d2ol7oe51mr4n9.cloudfront.net/user_3NZJXKSE5sAF0O1S2kOk0MIKQoD/e557032f-5006-4edf-ab57-2f7d265bbe76.mp4"}
 # Map in de app: werk, prive of beide. Wat hier niet staat is werk. Hij kan ze in de app zelf verplaatsen.
-MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive","familiefoto-2":"prive","familiefoto-3":"prive"}
+MAP={"scherm-uit":"beide","foto-kerstboom":"prive","foto-kerst-thuis":"prive","familiefoto":"prive","familiefoto-2":"prive","familiefoto-3":"prive","familiefilm":"prive"}
 # Gewenste map op naam, voor mappen die hij zelf op de telefoon heeft gemaakt.
-MAPNAAM={"familiefoto-2":"Familie Buiten","familiefoto-3":"Familie Buiten"}
+MAPNAAM={"familiefoto-2":"Familie Buiten","familiefoto-3":"Familie Buiten","familiefilm":"Familiealbum"}
 # Lichtkrant: v/ en t/ zijn films van een uur (lang.py): 10 s openen, daarna draait alleen de tekst rond zonder naad.
 # Is het uur om, dan springt de telefoon terug naar deze seconde.
 TERUG={"familiefoto":10,"familiefoto-2":10,"familiefoto-3":10}

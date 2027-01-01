@@ -19,4 +19,6 @@ De manier geldt op drie plekken: de film (v/, t/, p/), de overgang op het ledsch
 | Hart dat groter wordt | vrij |
 | Gordijn dat opengaat | vrij |
 
+De familiefilm (eigen video van hem, met eigen overgangen) komt van rechts, zoals de andere films.
+
 Is alles gebruikt, bedenk dan een nieuwe manier en zet die erbij.
