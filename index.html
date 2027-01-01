@@ -192,7 +192,8 @@ const mapVan=i=>{if(i.map==='beide')return 'beide';const m=lees('mappen2',{})[i.
 const inMapTel=m=>[...lijst.children].filter(d=>mapVan(items.find(x=>x.id===d.dataset.id))===m).length;
 function mapOpen(){
   const veel=!tweeKnop();
-  for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m!=='beide'&&m!==map;
+  for(const d of lijst.children){const i=items.find(x=>x.id===d.dataset.id), m=mapVan(i); d.hidden=m==='beide'?tel:m!==map;  // Scherm uit alleen bij Ledscherm
+   
     const b=d.querySelector('.map'); if(b)b.textContent=veel?'Andere map':'Naar '+MAPNAAM[m==='werk'?'prive':'werk']}
   $('mappen').hidden=veel;$('mapkop').hidden=!veel;$('kopnaam').textContent=MAPNAAM[map];
   for(const b of document.querySelectorAll('#mappen button')){b.setAttribute('aria-pressed',b.dataset.map===map);b.querySelector('.mn').textContent=MAPNAAM[b.dataset.map]||'';b.querySelector('small').textContent=items?inMapTel(b.dataset.map):''}}
