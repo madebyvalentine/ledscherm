@@ -94,7 +94,7 @@ body.vol{overflow:hidden}
 <p id="status" role="status">Laden</p><main id="lijst"></main>
 <div id="groot" hidden><div id="vlak"><img id="gi" alt=""><video id="gv" muted loop playsinline disablepictureinpicture></video><div id="lagen"></div></div></div>
 <dialog id="inst" aria-labelledby="it"><h2 id="it">Instellingen</h2><div id="licht"><div id="fr"><label for="schuif">Helderheid</label><output id="felw" for="schuif"></output></div><input id="schuif" type="range" min="5" max="100" step="5"><div id="fe"><span>Zachter</span><span>Feller</span></div><button id="zet"></button></div><button id="naarshow">Slideshow maken</button><button id="naarmap">Mappen</button><button id="klaar">Sluiten</button></dialog>
-<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd"><div><label for="sec">Hoe lang per foto</label><output id="secw" for="sec"></output></div><input id="sec" type="range" min="5" max="60" step="5"></div><p class="tijdled">Filmpjes spelen altijd helemaal af. Vraagt je iPhone of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
+<dialog id="show" aria-labelledby="st"><div class="top"><h2 id="st">Slideshow</h2><p id="sp"></p><button id="mapknop" aria-haspopup="dialog"><span>Map</span><b id="mapnaam"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div><div class="rij" id="srij"></div><div class="voet"><div class="tijd"><div><label for="sec">Hoe lang per foto</label><output id="secw" for="sec"></output></div><input id="sec" type="range" min="5" max="60" step="5"></div><p class="tijdled">Filmpjes spelen altijd helemaal af. Vraagt je <span id="ding">iPhone</span> of je het zeker weet? Tik op Verzend.</p><div class="knop"><button id="start"></button><button id="vol">Alles aan</button><button id="leeg">Alles uit</button><button id="sdicht">Sluiten</button></div></div></dialog>
 <dialog id="mapmenu" aria-labelledby="mt"><h2 id="mt"></h2><p id="mu"></p><div id="mrij"></div><div class="mvoet"><button id="mnieuw">Nieuwe map</button><button id="mdicht">Terug</button></div></dialog>
 <dialog id="naamvak" aria-labelledby="nt"><form id="nf"><h2 id="nt"></h2><input id="nin" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" aria-labelledby="nt" aria-describedby="nfout"><p id="nfout" role="alert"></p><div><button type="button" id="ndicht">Terug</button><button id="nop">Opslaan</button></div><button type="button" id="nweg">Map verwijderen</button></form></dialog>
 <dialog id="mapweg" aria-labelledby="wt"><h2 id="wt"></h2><p id="wu"></p><div><button id="wnee">Nee</button><button id="wja">Ja</button></div></dialog>
@@ -160,6 +160,9 @@ function stuur(pad,max=4){
 const q=o=>new URLSearchParams(o).toString().replace(/\+/g,'%20');
 // Alleen telefoon: het beeld vult het hele scherm van de telefoon en er gaat niets naar het kastje.
 let tel=true, sinds=0, wakker=null; const films={};
+// Een iPad meldt zich als Mac, maar dan wel een met een aanraakscherm.
+const IPAD=/iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0;
+if(IPAD){document.querySelector('.optel').textContent='Alleen iPad';$('ding').textContent='iPad'}
 function waar(t){tel=t;document.body.classList.toggle('tel',t);for(const b of document.querySelectorAll('.waar button'))b.setAttribute('aria-pressed',b.className==='optel'?t:!t);if(items)mapOpen()}
 for(const b of document.querySelectorAll('.waar button'))b.onclick=e=>{e.stopPropagation();hand=true;waar(b.className==='optel');zeg(meld)};
 async function wakkerHouden(){try{const w=await navigator.wakeLock.request('screen');if($('groot').hidden)w.release();else wakker=w}catch(e){}}
@@ -247,7 +250,7 @@ function showToon(){
   secToon();
   $('mapnaam').textContent=MAPNAAM[uitMap()]||'Alle mappen';
   $('sp').textContent=g.length?g.length+(g.length===1?' beeld gekozen':' beelden gekozen'):'Tik de beelden aan, 1 voor 1, in jouw volgorde';
-  $('start').disabled=!g.length;$('start').textContent=tel?'Start op je telefoon':'Start op het ledscherm'}
+  $('start').disabled=!g.length;$('start').textContent=tel?'Start op je '+(IPAD?'iPad':'telefoon'):'Start op het ledscherm'}
 function showLijst(){const v=$('srij');v.textContent='';
   for(const m of Object.keys(MAPNAAM)){if(uitMap()!=='alles'&&uitMap()!==m)continue;const l=zichtbaar().filter(i=>mapVan(i)===m);if(!l.length)continue;
     const h=document.createElement('h3'),d=document.createElement('div');h.textContent=MAPNAAM[m];d.className='vak';
