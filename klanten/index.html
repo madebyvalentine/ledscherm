@@ -1,0 +1,13 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Klanten</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Klanten"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a2150">
+<link rel="apple-touch-icon" href="icoon-180.png"><link rel="icon" href="icoon-180.png"><link rel="manifest" href="manifest.json">
+<style>*{box-sizing:border-box;margin:0}html{height:100%;background:#0a2150}body{min-height:100%;display:grid;place-content:center;justify-items:center;gap:22px;padding:24px;text-align:center;background:linear-gradient(#1b4fa8,#0a2150);color:#fff;font:500 19px/1.45 -apple-system,system-ui,sans-serif}
+img{width:128px;border-radius:28px}h1{font-size:28px;line-height:1.2}a{display:block;width:min(88vw,380px);padding:18px;border-radius:16px;background:#ffc21a;color:#17130a;font-weight:700;font-size:21px;text-decoration:none}a:active{opacity:.75}
+ol{max-width:380px;padding-left:24px;text-align:left}li{margin:8px 0}.app #hoe{display:none}</style></head>
+<body><img src="icoon-180.png" alt=""><h1>T.B.Buiten klanten bestand</h1><a id="open" href="https://claude.ai/artifact/SGZwovbrub1Z9fBbdJRfsx">Open klantenbestand</a>
+<div id="hoe"><p>Op je beginscherm zetten:</p><ol><li>Tik op het deelknopje van Safari.</li><li>Tik op <b>Zet op beginscherm</b>.</li><li>Tik op <b>Voeg toe</b>.</li></ol></div>
+<script>// Vanaf het beginscherm gaat hij meteen door naar het klantenbestand. Komt hij terug, dan staat de knop er nog.
+const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;document.body.classList.toggle('app',app);
+let al=false;try{al=sessionStorage.getItem('al')==='1'}catch(e){}
+if(app&&!al){try{sessionStorage.setItem('al','1')}catch(e){}setTimeout(()=>{location.href=document.getElementById('open').href},400)}</script></body></html>
