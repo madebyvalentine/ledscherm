@@ -482,7 +482,7 @@
  {
   "id": "led-mike-groeit-op",
   "naam": "Mike groeit op",
-  "klaar": false,
+  "klaar": true,
   "doos": "a0d1b1bd8d55b940597525d74d641224-2613502-100000",
   "van": {
    "led-reclamebord": "9e6c174dba21832d580345ce1f74cde2-69597-2000",
@@ -518,7 +518,7 @@
  {
   "id": "led-valentijn-groeit-op",
   "naam": "Valentijn groeit op",
-  "klaar": false,
+  "klaar": true,
   "doos": "d4927261ec7c40193f96afcf6f1edce6-2765482-100000",
   "van": {
    "led-reclamebord": "bfc83c764eaae0bf919858c3b9a4449a-75387-2000",
@@ -554,7 +554,7 @@
  {
   "id": "led-timothy-groeit-op",
   "naam": "Timothy groeit op",
-  "klaar": false,
+  "klaar": true,
   "doos": "dae17237dda8470de43b2e4edab138c1-2711076-100000",
   "van": {
    "led-reclamebord": "6968cca8674ef046c08064c3b18e2578-81320-2000",
